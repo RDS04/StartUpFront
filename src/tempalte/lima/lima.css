@@ -1,0 +1,285 @@
+.tpl-lima {
+  --ibg: #faf1e2;
+  --ibg2: #f3e5cd;
+  --isurface: #fffaf0;
+  --iink: #4a3220;
+  --isoft: #8a6f52;
+  --iprimary: #b56545;
+  --ideep: #7c3f24;
+  --iaccent: #c08a3e;
+  --iline: #e0cba6;
+  background: var(--ibg);
+  color: var(--iink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.tpl-lima .font-serif-lima {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.tpl-lima .font-script-lima {
+  font-family: 'Parisienne', cursive;
+}
+
+.tpl-lima .rule {
+  width: 74px;
+  height: 2px;
+  background: var(--iaccent);
+  margin: 14px auto;
+  border-radius: 2px;
+  position: relative;
+}
+
+.tpl-lima .rule::after {
+  content: "◆";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.55rem;
+  color: var(--iaccent);
+  background: var(--ibg);
+  padding: 0 6px;
+}
+
+/* Cover & Animated Doors */
+.tpl-lima .cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.tpl-lima .cover .hero-img {
+  position: absolute;
+  inset: 0;
+}
+
+.tpl-lima .cover .hero-img img {
+  animation: limaKenburns 18s ease-in-out infinite alternate;
+}
+
+@keyframes limaKenburns {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.12) translateY(-12px); }
+}
+
+.tpl-lima .cover .veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(250, 241, 226, 0.30), rgba(250, 241, 226, 0.05) 35%, rgba(250, 241, 226, 0.90) 82%);
+}
+
+.tpl-lima .door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 5;
+  background: linear-gradient(135deg, rgba(243, 229, 205, 0.94), rgba(232, 205, 164, 0.94));
+  transition: transform 1.15s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.tpl-lima .door.left {
+  left: 0;
+  border-right: 1px solid var(--iline);
+}
+
+.tpl-lima .door.right {
+  right: 0;
+}
+
+.tpl-lima .seal-wrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50.5%;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  transition: transform 1.15s cubic-bezier(0.7, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.tpl-lima.opened .door.left,
+.tpl-lima.opened .seal-wrap {
+  transform: translateX(-102%);
+}
+
+.tpl-lima.opened .door.right {
+  transform: translateX(102%);
+}
+
+.tpl-lima.opened .door,
+.tpl-lima.opened .seal-wrap {
+  pointer-events: none;
+}
+
+.tpl-lima .scroll-cue::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 5px;
+  height: 9px;
+  margin-left: -2.5px;
+  border-radius: 4px;
+  background: var(--iaccent);
+  animation: limaCue 1.6s infinite;
+}
+
+@keyframes limaCue {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(13px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Particles */
+.tpl-lima .petal {
+  position: absolute;
+  top: -4%;
+  border-radius: 60% 4px 60% 4px;
+  opacity: 0;
+  animation: limaFall linear infinite;
+}
+
+@keyframes limaFall {
+  0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.85; }
+  50% { transform: translate3d(26px, 320px, 0) rotate(190deg); }
+  100% { transform: translate3d(-14px, 660px, 0) rotate(360deg); opacity: 0; }
+}
+
+.tpl-lima .mote {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffd9a0;
+  animation: limaTwinkle ease-in-out infinite;
+  box-shadow: 0 0 8px 2px rgba(255, 205, 130, 0.5);
+}
+
+@keyframes limaTwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+
+/* Avatar ring */
+@keyframes limaSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.tpl-lima .avatar-ring {
+  animation: limaSpinSlow 26s linear infinite;
+}
+
+.tpl-lima .avatar-ring .mono {
+  animation: limaSpinSlow 26s linear infinite reverse;
+}
+
+/* Gallery */
+.tpl-lima .gallery figure {
+  margin: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  border: 1px solid var(--iline);
+  background: var(--ibg2);
+}
+
+.tpl-lima .gallery figure.wide {
+  grid-column: span 2;
+  aspect-ratio: auto;
+}
+
+.tpl-lima .gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s;
+}
+
+.tpl-lima .gallery figure:hover img {
+  transform: scale(1.09);
+}
+
+.tpl-lima .gallery figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 10px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: linear-gradient(to top, rgba(10, 12, 8, 0.55), transparent);
+}
+
+/* RSVP attend radio */
+.tpl-lima .attend input {
+  accent-color: var(--iprimary);
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+}
+
+.tpl-lima .attend .opt {
+  transition: all 0.25s;
+}
+
+.tpl-lima .attend label:has(input:checked) .opt {
+  background: var(--iprimary);
+  border-color: var(--iprimary);
+  color: #fff;
+}
+
+/* Timeline */
+.tpl-lima .timeline::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background: var(--iline);
+}
+
+.tpl-lima .tl-item::before {
+  content: "";
+  position: absolute;
+  left: -25px;
+  top: 4px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--iaccent);
+  border: 3px solid var(--ibg);
+  box-shadow: 0 0 0 2px var(--iline);
+}
+
+/* Marquee */
+.tpl-lima .marquee .track {
+  display: inline-block;
+  animation: limaMarquee 26s linear infinite;
+}
+
+@keyframes limaMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Wish animation */
+.tpl-lima .wish {
+  animation: limaWishIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes limaWishIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}

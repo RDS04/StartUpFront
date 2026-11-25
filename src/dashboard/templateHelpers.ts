@@ -2,6 +2,8 @@ import templateSatuMockupImg from '../tempalte/satu/image.png';
 import templateDuaMockupImg from '../tempalte/dua/image.png';
 import templateTigaMockupImg from '../tempalte/tiga/image.png';
 import templateEmpatMockupImg from '../tempalte/empat/image.png';
+import templateLimaMockupImg from '../tempalte/lima/image.webp';
+import templateEnamMockupImg from '../tempalte/enam/image.webp';
 import wisudaMockupImg from '../tempalte/Wisuda/satu/image.png';
 import wisudaDuaMockupImg from '../tempalte/Wisuda/dua/image.png';
 
@@ -51,6 +53,24 @@ export const MASTER_TEMPLATES: MasterTemplate[] = [
     badge: 'Botanical & Natural',
     desc: 'Nuansa alam dedaunan sage green yang asri, sejuk, dan memikat.',
     image: templateEmpatMockupImg,
+  },
+  {
+    id: 'template-lima',
+    name: 'Template 5 - Rustic Pampas Blossom',
+    shortName: 'Rustic Pampas (T5)',
+    category: 'Wedding',
+    badge: 'Hangat & Estetik',
+    desc: 'Nuansa rustic pampas & terracotta dengan pintu sampul animasi, love story timeline, galeri lightbox, dan RSVP.',
+    image: templateLimaMockupImg,
+  },
+  {
+    id: 'template-enam',
+    name: 'Template 6 - Sage Garden Eucalyptus',
+    shortName: 'Sage Eucalyptus (T6)',
+    category: 'Wedding',
+    badge: 'Lengkap & Interaktif',
+    desc: 'Tema sage garden elegan dengan countdown, amplop digital 3D flip, buku tamu, dan musik.',
+    image: templateEnamMockupImg,
   },
   {
     id: 'card-atm',
@@ -106,6 +126,16 @@ export function normalizeTemplateId(rawIdOrName?: string | null): string {
   // 4. Wisuda 1 (Karin / Modern)
   if (val.includes('wisuda-satu') || val.includes('wisuda-1') || val.includes('karin') || val.includes('t-wisuda-1') || val.includes('wisuda')) {
     return 'wisuda-satu';
+  }
+
+  // 4b. Template 6 (Sage Garden Eucalyptus)
+  if (val === '6' || val === 't6' || val.includes('template-enam') || val.includes('template 6') || val.includes('template-6') || val.includes('sage-eucalyptus')) {
+    return 'template-enam';
+  }
+
+  // 4c. Template 5 (Rustic Pampas Blossom)
+  if (val === '5' || val === 't5' || val.includes('template-lima') || val.includes('template 5') || val.includes('template-5') || val.includes('rustic-pampas')) {
+    return 'template-lima';
   }
 
   // 5. Template 4 (Sage Garden / Botanical)

@@ -5,6 +5,8 @@ import { RusticBlossomTemplate } from '../tempalte/satu/main';
 import { DustyRoseTemplate } from '../tempalte/dua/main';
 import { MinangMaroonTemplate } from '../tempalte/tiga/main';
 import { SageBlossomTemplate } from '../tempalte/empat/main';
+import { RusticPampasTemplate } from '../tempalte/lima/main';
+import { SageGardenTemplate } from '../tempalte/enam/main';
 import { WisudaSatuTemplate, WisudaDuaTemplate } from '../tempalte/Wisuda';
 
 interface PreviewModalProps {
@@ -37,19 +39,38 @@ export const PreviewModal = ({
     template.category === 'Undangan Wisuda' ||
     template.category === 'Wisuda') && !isWisudaDua;
   const isWisuda = isWisudaSatu || isWisudaDua;
+  const isRusticPampas =
+    template.id === 't5' ||
+    template.id === 'template-lima' ||
+    template.themeStyle === 'rustic-pampas' ||
+    template.title.toLowerCase().includes('template 5') ||
+    template.title.toLowerCase().includes('pampas');
+  const isSageEucalyptus =
+    template.id === 't6' ||
+    template.id === 'template-enam' ||
+    template.themeStyle === 'sage-eucalyptus' ||
+    template.title.toLowerCase().includes('template 6') ||
+    template.title.toLowerCase().includes('eucalyptus');
   const isRusticTpl =
-    template.id === 't1' ||
-    template.themeStyle === 'rustic' ||
-    template.title.toLowerCase().includes('rustic');
-  const isDustyRose = template.id === 't2' || template.themeStyle === 'dusty-rose';
-  const isMinangMaroon = template.id === 't3' || template.themeStyle === 'minang-maroon';
-  const isSageGarden = template.id === 't4' || template.themeStyle === 'sage-garden';
+    !isRusticPampas &&
+    !isSageEucalyptus &&
+    (template.id === 't1' ||
+      template.id === 'template-satu' ||
+      template.themeStyle === 'rustic' ||
+      template.title.toLowerCase().includes('rustic'));
+  const isDustyRose = template.id === 't2' || template.id === 'template-dua' || template.themeStyle === 'dusty-rose';
+  const isMinangMaroon = template.id === 't3' || template.id === 'template-tiga' || template.themeStyle === 'minang-maroon';
+  const isSageGarden = !isSageEucalyptus && (template.id === 't4' || template.id === 'template-empat' || template.themeStyle === 'sage-garden');
   // "isRustic" = template punya pratinjau asli multi-section (dipakai untuk tab Sampul/Isi Acara)
-  const isRustic = (isRusticTpl || isDustyRose || isMinangMaroon || isSageGarden) && !isWisuda;
+  const isRustic = (isRusticTpl || isDustyRose || isMinangMaroon || isSageGarden || isRusticPampas || isSageEucalyptus) && !isWisuda;
   const fullHref = isWisudaDua
     ? '#/wisuda-dua'
     : isWisudaSatu
     ? '#/wisuda'
+    : isSageEucalyptus
+    ? '#/template-enam'
+    : isRusticPampas
+    ? '#/template-lima'
     : isSageGarden
     ? '#/template-empat'
     : isMinangMaroon
@@ -105,7 +126,12 @@ export const PreviewModal = ({
             {(isRustic || isWisuda) && (
               <a
                 href={fullHref}
-                onClick={onClose}
+                onClick={(e) => {
+                  e.preventDefault();
+                  window.location.hash = fullHref;
+                  window.scrollTo({ top: 0 });
+                  onClose();
+                }}
                 className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-[10px] font-semibold text-[#82694D] bg-[#F7F3EC] border border-[#82694D]/30 hover:bg-[#82694D] hover:text-white transition-all cursor-pointer"
                 title="Buka dalam mode layar penuh"
               >
@@ -131,6 +157,14 @@ export const PreviewModal = ({
         ) : isWisudaSatu ? (
           <div className="flex-1 overflow-y-auto relative bg-[#332e2b] min-h-[580px] max-h-[78vh] no-scrollbar">
             <WisudaSatuTemplate isEmbedded={true} onBack={onClose} />
+          </div>
+        ) : isSageEucalyptus ? (
+          <div className="flex-1 overflow-y-auto relative bg-[#fdfaf0] min-h-[580px] max-h-[78vh] no-scrollbar">
+            <SageGardenTemplate key={activeTab} isEmbedded={true} defaultOpen={activeTab === 'content'} isPreview={true} />
+          </div>
+        ) : isRusticPampas ? (
+          <div className="flex-1 overflow-y-auto relative bg-[#faf1e2] min-h-[580px] max-h-[78vh] no-scrollbar">
+            <RusticPampasTemplate key={activeTab} isEmbedded={true} defaultOpen={activeTab === 'content'} isPreview={true} />
           </div>
         ) : isSageGarden ? (
           <div className="flex-1 overflow-y-auto relative bg-[#1e2a20] min-h-[580px] max-h-[78vh] no-scrollbar">

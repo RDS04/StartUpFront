@@ -23,6 +23,8 @@ import templateSatuMockupImg from '../tempalte/satu/image.png';
 import templateDuaMockupImg from '../tempalte/dua/image.png';
 import templateTigaMockupImg from '../tempalte/tiga/image.png';
 import templateEmpatMockupImg from '../tempalte/empat/image.png';
+import templateLimaMockupImg from '../tempalte/lima/image.webp';
+import templateEnamMockupImg from '../tempalte/enam/image.webp';
 import wisudaMockupImg from '../tempalte/Wisuda/satu/image.png';
 import wisudaDuaMockupImg from '../tempalte/Wisuda/dua/image.png';
 
@@ -442,6 +444,30 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         previewRoute: 'template-empat',
         image: templateEmpatMockupImg,
         desc: 'Nuansa alam botanical sage green yang asri, tenang, dan memikat untuk pernikahan impian.',
+        badgeText: 'GOLD',
+      };
+    } else if (template.id === 't5' || template.themeStyle === 'rustic-pampas') {
+      targetTmplId = 'template-lima';
+      tmplObj = {
+        id: 'template-lima',
+        name: 'Rustic Pampas Blossom (Template 5)',
+        category: 'Undangan Wedding',
+        tag: 'Rustic Pampas & Terracotta',
+        previewRoute: 'template-lima',
+        image: templateLimaMockupImg,
+        desc: 'Nuansa rustic hangat dengan pintu sampul animasi, love story timeline, galeri lightbox, dan RSVP.',
+        badgeText: 'BRONZE',
+      };
+    } else if (template.id === 't6' || template.themeStyle === 'sage-eucalyptus') {
+      targetTmplId = 'template-enam';
+      tmplObj = {
+        id: 'template-enam',
+        name: 'Sage Garden Eucalyptus (Template 6)',
+        category: 'Undangan Wedding',
+        tag: 'Sage Eucalyptus & Amplop 3D',
+        previewRoute: 'template-enam',
+        image: templateEnamMockupImg,
+        desc: 'Tema sage garden elegan dengan countdown timer, amplop digital 3D flip, buku tamu, dan musik.',
         badgeText: 'GOLD',
       };
     } else if (template.id === 't-wisuda-1' || template.themeStyle === 'wisuda-karin') {

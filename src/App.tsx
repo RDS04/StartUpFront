@@ -5,6 +5,8 @@ import { RusticBlossomTemplate } from './tempalte/satu/main';
 import { DustyRoseTemplate } from './tempalte/dua/main';
 import { MinangMaroonTemplate } from './tempalte/tiga/main';
 import { SageBlossomTemplate } from './tempalte/empat/main';
+import { RusticPampasTemplate } from './tempalte/lima/main';
+import { SageGardenTemplate } from './tempalte/enam/main';
 import { WisudaSatuTemplate, WisudaDuaTemplate } from './tempalte/Wisuda';
 import { CardAtmPreviewPage } from './tempalte/CardAtm/CardAtmPreviewPage';
 import { OrderFlowPage } from './order/OrderFlowPage';
@@ -31,6 +33,8 @@ type PageRoute =
   | 'template-dua' 
   | 'template-tiga' 
   | 'template-empat' 
+  | 'template-lima' 
+  | 'template-enam' 
   | 'card-atm'
   | 'wisuda-satu'
   | 'wisuda-dua'
@@ -95,6 +99,8 @@ function resolveCurrentRoute(): PageRoute {
   if (hash.includes('wisuda') || hash.includes('template-wisuda')) return 'wisuda-satu';
   if (hash.includes('login')) return 'login';
   if (hash.includes('register')) return 'register';
+  if (hash.includes('template-enam') || hash.includes('template/enam')) return 'template-enam';
+  if (hash.includes('template-lima') || hash.includes('template/lima')) return 'template-lima';
   if (hash.includes('template-empat') || hash.includes('template/empat') || hash.includes('sage')) return 'template-empat';
   if (hash.includes('template-tiga') || hash.includes('template/tiga')) return 'template-tiga';
   if (hash.includes('template-dua') || hash.includes('template/dua')) return 'template-dua';
@@ -231,6 +237,7 @@ export function App() {
                 notes: inv.gift_address?.notes || '',
               },
               gallery: Array.isArray(inv.gallery) ? inv.gallery : [],
+              stories: Array.isArray(inv.stories) ? inv.stories : [],
             };
             saveDashboardData(serverData);
             setServerInvitationData(serverData);
@@ -385,6 +392,22 @@ export function App() {
         </div>
       );
     }
+    if (activeTemplate === 'template-lima') {
+      return (
+        <div className="relative min-h-screen bg-[#2a1c14]">
+          {backButton}
+          <RusticPampasTemplate isPreview={false} guestName={guestName} />
+        </div>
+      );
+    }
+    if (activeTemplate === 'template-enam') {
+      return (
+        <div className="relative min-h-screen bg-[#1e261b]">
+          {backButton}
+          <SageGardenTemplate isPreview={false} guestName={guestName} />
+        </div>
+      );
+    }
     if (activeTemplate === 'card-atm') {
       return (
         <div className="relative min-h-screen">
@@ -526,6 +549,40 @@ export function App() {
           </button>
         </div>
         <SageBlossomTemplate isPreview={true} />
+      </div>
+    );
+  }
+
+  if (route === 'template-lima') {
+    return (
+      <div className="relative min-h-screen bg-[#2a1c14]">
+        <div className="fixed top-4 left-4 z-[60]">
+          <button
+            onClick={() => navigateTo('landing')}
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#4a3220]/90 text-[#fffaf0] border border-[#c08a3e]/50 shadow-[0_4px_25px_rgba(0,0,0,0.6)] hover:bg-[#382416] hover:scale-105 transition-all text-xs font-semibold backdrop-blur-md cursor-pointer group"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#c08a3e] group-hover:-translate-x-1 transition-transform" />
+            <span>Kembali ke Platform</span>
+          </button>
+        </div>
+        <RusticPampasTemplate isPreview={true} />
+      </div>
+    );
+  }
+
+  if (route === 'template-enam') {
+    return (
+      <div className="relative min-h-screen bg-[#1e261b]">
+        <div className="fixed top-4 left-4 z-[60]">
+          <button
+            onClick={() => navigateTo('landing')}
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#3e5238]/90 text-[#fdfbf3] border border-[#b98a2f]/50 shadow-[0_4px_25px_rgba(0,0,0,0.6)] hover:bg-[#2f402a] hover:scale-105 transition-all text-xs font-semibold backdrop-blur-md cursor-pointer group"
+          >
+            <ArrowLeft className="w-4 h-4 text-[#d9b45c] group-hover:-translate-x-1 transition-transform" />
+            <span>Kembali ke Platform</span>
+          </button>
+        </div>
+        <SageGardenTemplate isPreview={true} />
       </div>
     );
   }

@@ -1,0 +1,312 @@
+.tpl-enam {
+  --ibg: #fdfaf0;
+  --ibg2: #f2ecda;
+  --isurface: #fffdf6;
+  --iink: #33402c;
+  --isoft: #68755c;
+  --iprimary: #5f7355;
+  --ideep: #3e5238;
+  --iaccent: #b98a2f;
+  --iline: #ddd2b4;
+  background: var(--ibg);
+  color: var(--iink);
+  font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+  position: relative;
+  overflow: hidden;
+}
+
+.tpl-enam .font-serif-enam {
+  font-family: 'Playfair Display', Georgia, serif;
+}
+
+.tpl-enam .font-script-enam {
+  font-family: 'Parisienne', cursive;
+}
+
+.tpl-enam .rule {
+  width: 74px;
+  height: 2px;
+  background: var(--iaccent);
+  margin: 14px auto;
+  border-radius: 2px;
+  position: relative;
+}
+
+.tpl-enam .rule::after {
+  content: "◆";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.55rem;
+  color: var(--iaccent);
+  background: var(--ibg);
+  padding: 0 6px;
+}
+
+/* Cover & Animated Doors */
+.tpl-enam .cover {
+  position: relative;
+  overflow: hidden;
+}
+
+.tpl-enam .cover .hero-img {
+  position: absolute;
+  inset: 0;
+}
+
+.tpl-enam .cover .hero-img img {
+  animation: enamKenburns 18s ease-in-out infinite alternate;
+}
+
+@keyframes enamKenburns {
+  from { transform: scale(1) translateY(0); }
+  to { transform: scale(1.12) translateY(-12px); }
+}
+
+.tpl-enam .cover .veil {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, rgba(253, 250, 240, 0.28), rgba(253, 250, 240, 0.05) 35%, rgba(253, 250, 240, 0.88) 82%);
+}
+
+.tpl-enam .door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50.5%;
+  z-index: 5;
+  background: linear-gradient(135deg, rgba(238, 240, 224, 0.95), rgba(221, 228, 201, 0.95));
+  transition: transform 1.15s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.tpl-enam .door.left {
+  left: 0;
+  border-right: 1px solid var(--iline);
+}
+
+.tpl-enam .door.right {
+  right: 0;
+}
+
+.tpl-enam .seal-wrap {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 50.5%;
+  z-index: 5;
+  display: flex;
+  align-items: flex-start;
+  justify-content: flex-end;
+  transition: transform 1.15s cubic-bezier(0.7, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.tpl-enam.opened .door.left,
+.tpl-enam.opened .seal-wrap {
+  transform: translateX(-102%);
+}
+
+.tpl-enam.opened .door.right {
+  transform: translateX(102%);
+}
+
+.tpl-enam.opened .door,
+.tpl-enam.opened .seal-wrap {
+  pointer-events: none;
+}
+
+.tpl-enam .scroll-cue::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 5px;
+  height: 9px;
+  margin-left: -2.5px;
+  border-radius: 4px;
+  background: var(--iaccent);
+  animation: enamCue 1.6s infinite;
+}
+
+@keyframes enamCue {
+  0% { transform: translateY(0); opacity: 1; }
+  70% { transform: translateY(13px); opacity: 0; }
+  100% { opacity: 0; }
+}
+
+/* Particles */
+.tpl-enam .petal {
+  position: absolute;
+  top: -4%;
+  border-radius: 60% 4px 60% 4px;
+  opacity: 0;
+  animation: enamFall linear infinite;
+}
+
+@keyframes enamFall {
+  0% { transform: translate3d(0, -30px, 0) rotate(0deg); opacity: 0; }
+  8% { opacity: 0.85; }
+  50% { transform: translate3d(26px, 320px, 0) rotate(190deg); }
+  100% { transform: translate3d(-14px, 660px, 0) rotate(360deg); opacity: 0; }
+}
+
+.tpl-enam .mote {
+  position: absolute;
+  border-radius: 50%;
+  background: #ffd9a0;
+  animation: enamTwinkle ease-in-out infinite;
+  box-shadow: 0 0 8px 2px rgba(255, 205, 130, 0.5);
+}
+
+@keyframes enamTwinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+
+/* Avatar ring & Music spin */
+@keyframes enamSpinSlow {
+  to { transform: rotate(360deg); }
+}
+
+.tpl-enam .avatar-ring {
+  animation: enamSpinSlow 26s linear infinite;
+}
+
+.tpl-enam .avatar-ring .mono {
+  animation: enamSpinSlow 26s linear infinite reverse;
+}
+
+.tpl-enam .music-btn.playing {
+  animation: enamSpinSlow 5s linear infinite;
+  background: var(--ideep);
+  color: #fdfbf3;
+}
+
+/* Gallery */
+.tpl-enam .gallery figure {
+  margin: 0;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 3/4;
+  cursor: pointer;
+  border: 1px solid var(--iline);
+  background: var(--ibg2);
+}
+
+.tpl-enam .gallery figure.wide {
+  grid-column: span 2;
+  aspect-ratio: auto;
+}
+
+.tpl-enam .gallery img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.8s;
+}
+
+.tpl-enam .gallery figure:hover img {
+  transform: scale(1.09);
+}
+
+.tpl-enam .gallery figcaption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 16px 10px 8px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: #fff;
+  background: linear-gradient(to top, rgba(10, 12, 8, 0.55), transparent);
+}
+
+/* Amplop 3D */
+.tpl-enam .env3d-scene {
+  perspective: 1100px;
+}
+
+.tpl-enam .env3d {
+  transform-style: preserve-3d;
+  transition: transform 0.9s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+.tpl-enam .env3d.flipped {
+  transform: rotateY(180deg);
+}
+
+.tpl-enam .env-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.tpl-enam .env-front::before,
+.tpl-enam .env-front::after {
+  content: "";
+  position: absolute;
+  width: 130%;
+  height: 62%;
+  left: -15%;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.tpl-enam .env-front::before {
+  top: -32%;
+  transform: rotate(9deg);
+  border-radius: 0 0 50% 50%;
+}
+
+.tpl-enam .env-front::after {
+  bottom: -36%;
+  transform: rotate(-7deg);
+  border-radius: 50% 50% 0 0;
+}
+
+.tpl-enam .env-back {
+  transform: rotateY(180deg);
+}
+
+/* RSVP attend radio */
+.tpl-enam .attend input {
+  accent-color: var(--iprimary);
+  width: 16px;
+  height: 16px;
+  flex: none;
+  margin: 0;
+  cursor: pointer;
+}
+
+.tpl-enam .attend .opt {
+  transition: all 0.25s;
+}
+
+.tpl-enam .attend label:has(input:checked) .opt {
+  background: var(--iprimary);
+  border-color: var(--iprimary);
+  color: #fff;
+}
+
+/* Marquee */
+.tpl-enam .marquee .track {
+  display: inline-block;
+  animation: enamMarquee 26s linear infinite;
+}
+
+@keyframes enamMarquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Wish animation */
+.tpl-enam .wish {
+  animation: enamWishIn 0.55s cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes enamWishIn {
+  from { opacity: 0; transform: translateY(14px) scale(0.97); }
+  to { opacity: 1; transform: none; }
+}

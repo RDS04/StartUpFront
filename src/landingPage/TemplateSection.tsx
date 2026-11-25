@@ -18,6 +18,8 @@ import templateSatuMockupImg from '../tempalte/satu/image.png';
 import templateDuaMockupImg from '../tempalte/dua/image.png';
 import templateTigaMockupImg from '../tempalte/tiga/image.png';
 import templateEmpatMockupImg from '../tempalte/empat/image.png';
+import templateLimaMockupImg from '../tempalte/lima/image.webp';
+import templateEnamMockupImg from '../tempalte/enam/image.webp';
 import wisudaMockupImg from '../tempalte/Wisuda/satu/image.png';
 import wisudaDuaMockupImg from '../tempalte/Wisuda/dua/image.png';
 import karinWisudaImg from '../assets/templateWisuda/karin-wisuda.jpg';
@@ -29,7 +31,7 @@ export interface TemplateItem {
   category: 'Undangan Wedding' | 'Undangan Wisuda' | 'Pernikahan' | 'Wisuda' | 'Ulang Tahun' | 'Khitanan' | 'Premium (Gold)';
   names: string;
   date?: string;
-  themeStyle: 'rustic' | 'dusty-rose' | 'minang-maroon' | 'sage-garden' | 'wisuda-karin' | 'wisuda-yolanda';
+  themeStyle: 'rustic' | 'dusty-rose' | 'minang-maroon' | 'sage-garden' | 'rustic-pampas' | 'sage-eucalyptus' | 'wisuda-karin' | 'wisuda-yolanda';
   mockupImg?: string;
   tagSubtitle?: string;
 }
@@ -78,6 +80,28 @@ const templates: TemplateItem[] = [
     themeStyle: 'sage-garden',
     mockupImg: templateEmpatMockupImg,
     tagSubtitle: 'Sage Green & White',
+  },
+  {
+    id: 't5',
+    title: 'Rustic Pampas Blossom (Template 5)',
+    badge: 'BRONZE',
+    category: 'Undangan Wedding',
+    names: 'Adrian & Siling',
+    date: '20.12.2026',
+    themeStyle: 'rustic-pampas',
+    mockupImg: templateLimaMockupImg,
+    tagSubtitle: 'Rustic Pampas & Terracotta',
+  },
+  {
+    id: 't6',
+    title: 'Sage Garden Eucalyptus (Template 6)',
+    badge: 'GOLD',
+    category: 'Undangan Wedding',
+    names: 'Raka & Nadia',
+    date: '13.02.2027',
+    themeStyle: 'sage-eucalyptus',
+    mockupImg: templateEnamMockupImg,
+    tagSubtitle: 'Sage Eucalyptus & Amplop 3D',
   },
   {
     id: 't-wisuda-1',
