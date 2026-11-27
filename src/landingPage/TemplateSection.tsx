@@ -14,6 +14,7 @@ import {
 import { BotanicalLeaves } from './DecorativeBackground';
 import { fetchActiveTemplates, type DatabaseTemplate } from '../services/templateService';
 import { normalizeTemplateId } from '../dashboard/templateHelpers';
+import { THEMED_TEMPLATES_REGISTRY } from '../tempalte/themedRegistry';
 import templateSatuMockupImg from '../tempalte/satu/image.png';
 import templateDuaMockupImg from '../tempalte/dua/image.png';
 import templateTigaMockupImg from '../tempalte/tiga/image.png';
@@ -31,7 +32,7 @@ export interface TemplateItem {
   category: 'Undangan Wedding' | 'Undangan Wisuda' | 'Pernikahan' | 'Wisuda' | 'Ulang Tahun' | 'Khitanan' | 'Premium (Gold)';
   names: string;
   date?: string;
-  themeStyle: 'rustic' | 'dusty-rose' | 'minang-maroon' | 'sage-garden' | 'rustic-pampas' | 'sage-eucalyptus' | 'wisuda-karin' | 'wisuda-yolanda';
+  themeStyle: string;
   mockupImg?: string;
   tagSubtitle?: string;
 }
@@ -103,6 +104,17 @@ const templates: TemplateItem[] = [
     mockupImg: templateEnamMockupImg,
     tagSubtitle: 'Sage Eucalyptus & Amplop 3D',
   },
+  ...THEMED_TEMPLATES_REGISTRY.map((entry) => ({
+    id: entry.shortId,
+    title: `${entry.config.label} (Template ${entry.num})`,
+    badge: entry.badgeTier,
+    category: 'Undangan Wedding' as const,
+    names: `${entry.config.groom.nickName} & ${entry.config.bride.nickName}`,
+    date: entry.config.event.dateLine,
+    themeStyle: entry.config.themeKey,
+    mockupImg: entry.config.coverImg,
+    tagSubtitle: entry.config.tagSubtitle,
+  })),
   {
     id: 't-wisuda-1',
     title: 'Wisuda Karin (Template Wisuda 1)',

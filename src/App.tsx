@@ -7,6 +7,7 @@ import { MinangMaroonTemplate } from './tempalte/tiga/main';
 import { SageBlossomTemplate } from './tempalte/empat/main';
 import { RusticPampasTemplate } from './tempalte/lima/main';
 import { SageGardenTemplate } from './tempalte/enam/main';
+import { findThemedTemplate } from './tempalte/themedRegistry';
 import { WisudaSatuTemplate, WisudaDuaTemplate } from './tempalte/Wisuda';
 import { CardAtmPreviewPage } from './tempalte/CardAtm/CardAtmPreviewPage';
 import { OrderFlowPage } from './order/OrderFlowPage';
@@ -101,6 +102,8 @@ function resolveCurrentRoute(): PageRoute {
   if (hash.includes('register')) return 'register';
   if (hash.includes('template-enam') || hash.includes('template/enam')) return 'template-enam';
   if (hash.includes('template-lima') || hash.includes('template/lima')) return 'template-lima';
+  const themedRouteMatch = findThemedTemplate(hash);
+  if (themedRouteMatch) return themedRouteMatch.id as PageRoute;
   if (hash.includes('template-empat') || hash.includes('template/empat') || hash.includes('sage')) return 'template-empat';
   if (hash.includes('template-tiga') || hash.includes('template/tiga')) return 'template-tiga';
   if (hash.includes('template-dua') || hash.includes('template/dua')) return 'template-dua';
@@ -408,6 +411,15 @@ export function App() {
         </div>
       );
     }
+    const themedActive = findThemedTemplate(activeTemplate);
+    if (themedActive) {
+      return (
+        <div className="relative min-h-screen" style={{ background: themedActive.config.cssVars['--ibg2'] }}>
+          {backButton}
+          <themedActive.Component isPreview={false} guestName={guestName} />
+        </div>
+      );
+    }
     if (activeTemplate === 'card-atm') {
       return (
         <div className="relative min-h-screen">
@@ -601,6 +613,24 @@ export function App() {
           </button>
         </div>
         <RusticBlossomTemplate isPreview={true} />
+      </div>
+    );
+  }
+
+  const themedPreview = findThemedTemplate(route);
+  if (themedPreview) {
+    return (
+      <div className="relative min-h-screen" style={{ background: themedPreview.config.cssVars['--ibg2'] }}>
+        <div className="fixed top-4 left-4 z-[60]">
+          <button
+            onClick={() => navigateTo('landing')}
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900/85 text-white border border-white/25 shadow-[0_4px_25px_rgba(0,0,0,0.5)] hover:bg-stone-800 hover:scale-105 transition-all text-xs font-semibold backdrop-blur-md cursor-pointer group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <span>Kembali ke Platform</span>
+          </button>
+        </div>
+        <themedPreview.Component isPreview={true} />
       </div>
     );
   }

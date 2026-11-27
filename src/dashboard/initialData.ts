@@ -241,6 +241,7 @@ export const saveDashboardData = (data: DashboardData, userId?: string | number,
     // Simpan juga ke key umum user
     const key = getStorageKey(userId);
     localStorage.setItem(key, JSON.stringify(data));
+    window.dispatchEvent(new Event('ij-dashboard-updated'));
   } catch {}
 };
 

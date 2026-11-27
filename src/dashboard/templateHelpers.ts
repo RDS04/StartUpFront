@@ -4,6 +4,7 @@ import templateTigaMockupImg from '../tempalte/tiga/image.png';
 import templateEmpatMockupImg from '../tempalte/empat/image.png';
 import templateLimaMockupImg from '../tempalte/lima/image.webp';
 import templateEnamMockupImg from '../tempalte/enam/image.webp';
+import { THEMED_TEMPLATES_REGISTRY, findThemedTemplate } from '../tempalte/themedRegistry';
 import wisudaMockupImg from '../tempalte/Wisuda/satu/image.png';
 import wisudaDuaMockupImg from '../tempalte/Wisuda/dua/image.png';
 
@@ -72,6 +73,15 @@ export const MASTER_TEMPLATES: MasterTemplate[] = [
     desc: 'Tema sage garden elegan dengan countdown, amplop digital 3D flip, buku tamu, dan musik.',
     image: templateEnamMockupImg,
   },
+  ...THEMED_TEMPLATES_REGISTRY.map((entry) => ({
+    id: entry.id,
+    name: entry.name,
+    shortName: entry.shortName,
+    category: 'Wedding',
+    badge: entry.config.badge,
+    desc: entry.config.description,
+    image: entry.config.coverImg,
+  })),
   {
     id: 'card-atm',
     name: 'Template Card ATM - Amplop Digital Eksklusif',
@@ -126,6 +136,12 @@ export function normalizeTemplateId(rawIdOrName?: string | null): string {
   // 4. Wisuda 1 (Karin / Modern)
   if (val.includes('wisuda-satu') || val.includes('wisuda-1') || val.includes('karin') || val.includes('t-wisuda-1') || val.includes('wisuda')) {
     return 'wisuda-satu';
+  }
+
+  // 4a. Template 7..24 (Themed Registry)
+  const themedMatch = findThemedTemplate(val);
+  if (themedMatch) {
+    return themedMatch.id;
   }
 
   // 4b. Template 6 (Sage Garden Eucalyptus)

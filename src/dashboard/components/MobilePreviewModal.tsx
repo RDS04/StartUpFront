@@ -12,6 +12,7 @@ import { MinangMaroonTemplate } from '../../tempalte/tiga/main';
 import { SageBlossomTemplate } from '../../tempalte/empat/main';
 import { RusticPampasTemplate } from '../../tempalte/lima/main';
 import { SageGardenTemplate } from '../../tempalte/enam/main';
+import { findThemedTemplate } from '../../tempalte/themedRegistry';
 import { WisudaSatuTemplate, WisudaDuaTemplate } from '../../tempalte/Wisuda';
 import { CardAtmPreviewPage } from '../../tempalte/CardAtm/CardAtmPreviewPage';
 
@@ -33,6 +34,7 @@ export const MobilePreviewModal: React.FC<MobilePreviewModalProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'cover' | 'content'>('cover');
   const activeTemplate = normalizeTemplateId(overrideTemplateId || data.activeTemplateId);
+  const themedEntry = findThemedTemplate(activeTemplate);
   const invitationUrl = overrideTemplateId ? `/#/${activeTemplate}` : `/#/${data.slug}`;
 
   if (!isOpen) return null;
@@ -185,6 +187,18 @@ export const MobilePreviewModal: React.FC<MobilePreviewModalProps> = ({
           {activeTemplate === 'template-enam' && (
             <div className="min-h-full bg-[#fdfaf0]">
               <SageGardenTemplate
+                key={`${activeTab}-${activeTemplate}`}
+                isEmbedded={true}
+                defaultOpen={activeTab === 'content'}
+                isPreview={false}
+                guestName={guestName || 'Tamu Terhormat'}
+              />
+            </div>
+          )}
+
+          {themedEntry && (
+            <div className="min-h-full" style={{ background: themedEntry.config.cssVars['--ibg'] }}>
+              <themedEntry.Component
                 key={`${activeTab}-${activeTemplate}`}
                 isEmbedded={true}
                 defaultOpen={activeTab === 'content'}

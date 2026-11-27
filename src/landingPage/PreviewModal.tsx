@@ -7,6 +7,7 @@ import { MinangMaroonTemplate } from '../tempalte/tiga/main';
 import { SageBlossomTemplate } from '../tempalte/empat/main';
 import { RusticPampasTemplate } from '../tempalte/lima/main';
 import { SageGardenTemplate } from '../tempalte/enam/main';
+import { findThemedTemplate } from '../tempalte/themedRegistry';
 import { WisudaSatuTemplate, WisudaDuaTemplate } from '../tempalte/Wisuda';
 
 interface PreviewModalProps {
@@ -51,22 +52,26 @@ export const PreviewModal = ({
     template.themeStyle === 'sage-eucalyptus' ||
     template.title.toLowerCase().includes('template 6') ||
     template.title.toLowerCase().includes('eucalyptus');
+  const themedEntry = findThemedTemplate(template.id) || findThemedTemplate(template.themeStyle);
   const isRusticTpl =
     !isRusticPampas &&
     !isSageEucalyptus &&
+    !themedEntry &&
     (template.id === 't1' ||
       template.id === 'template-satu' ||
       template.themeStyle === 'rustic' ||
       template.title.toLowerCase().includes('rustic'));
   const isDustyRose = template.id === 't2' || template.id === 'template-dua' || template.themeStyle === 'dusty-rose';
   const isMinangMaroon = template.id === 't3' || template.id === 'template-tiga' || template.themeStyle === 'minang-maroon';
-  const isSageGarden = !isSageEucalyptus && (template.id === 't4' || template.id === 'template-empat' || template.themeStyle === 'sage-garden');
+  const isSageGarden = !isSageEucalyptus && !themedEntry && (template.id === 't4' || template.id === 'template-empat' || template.themeStyle === 'sage-garden');
   // "isRustic" = template punya pratinjau asli multi-section (dipakai untuk tab Sampul/Isi Acara)
-  const isRustic = (isRusticTpl || isDustyRose || isMinangMaroon || isSageGarden || isRusticPampas || isSageEucalyptus) && !isWisuda;
+  const isRustic = (isRusticTpl || isDustyRose || isMinangMaroon || isSageGarden || isRusticPampas || isSageEucalyptus || Boolean(themedEntry)) && !isWisuda;
   const fullHref = isWisudaDua
     ? '#/wisuda-dua'
     : isWisudaSatu
     ? '#/wisuda'
+    : themedEntry
+    ? `#/${themedEntry.id}`
     : isSageEucalyptus
     ? '#/template-enam'
     : isRusticPampas
@@ -157,6 +162,10 @@ export const PreviewModal = ({
         ) : isWisudaSatu ? (
           <div className="flex-1 overflow-y-auto relative bg-[#332e2b] min-h-[580px] max-h-[78vh] no-scrollbar">
             <WisudaSatuTemplate isEmbedded={true} onBack={onClose} />
+          </div>
+        ) : themedEntry ? (
+          <div className="flex-1 overflow-y-auto relative min-h-[580px] max-h-[78vh] no-scrollbar" style={{ background: themedEntry.config.cssVars['--ibg'] }}>
+            <themedEntry.Component key={`${themedEntry.id}-${activeTab}`} isEmbedded={true} defaultOpen={activeTab === 'content'} isPreview={true} />
           </div>
         ) : isSageEucalyptus ? (
           <div className="flex-1 overflow-y-auto relative bg-[#fdfaf0] min-h-[580px] max-h-[78vh] no-scrollbar">

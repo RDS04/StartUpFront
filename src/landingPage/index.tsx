@@ -18,6 +18,7 @@ import { getSavedAuthUser, type AuthUser } from '../services/authService';
 import { getMyOrders } from '../services/orderService';
 import { getSavedDashboardData, saveDashboardData } from '../dashboard/initialData';
 import { normalizeTemplateId } from '../dashboard/templateHelpers';
+import { findThemedTemplate } from '../tempalte/themedRegistry';
 import { fetchActiveTemplates, type DatabaseTemplate } from '../services/templateService';
 import templateSatuMockupImg from '../tempalte/satu/image.png';
 import templateDuaMockupImg from '../tempalte/dua/image.png';
@@ -410,7 +411,20 @@ export const LandingPage: React.FC<LandingPageProps> = ({
       badgeText: 'FAVORIT',
     };
 
-    if (template.id === 't2' || template.themeStyle === 'dusty-rose') {
+    const themedEntry = findThemedTemplate(template.id) || findThemedTemplate(template.themeStyle);
+    if (themedEntry) {
+      targetTmplId = themedEntry.id;
+      tmplObj = {
+        id: themedEntry.id,
+        name: themedEntry.name,
+        category: 'Undangan Wedding',
+        tag: themedEntry.config.tagSubtitle,
+        previewRoute: themedEntry.id,
+        image: themedEntry.config.coverImg,
+        desc: themedEntry.config.description,
+        badgeText: themedEntry.badgeTier,
+      };
+    } else if (template.id === 't2' || template.themeStyle === 'dusty-rose') {
       targetTmplId = 'template-dua';
       tmplObj = {
         id: 'template-dua',

@@ -24,6 +24,7 @@ import { BotanicalLeaves } from '../landingPage/DecorativeBackground';
 import { triggerLoading } from '../components/common/LottieLoader';
 import { getSavedDashboardData, saveDashboardData } from '../dashboard/initialData';
 import { normalizeTemplateId } from '../dashboard/templateHelpers';
+import { THEMED_TEMPLATES_REGISTRY } from '../tempalte/themedRegistry';
 import templateSatuMockupImg from '../tempalte/satu/image.png';
 import templateDuaMockupImg from '../tempalte/dua/image.png';
 import templateTigaMockupImg from '../tempalte/tiga/image.png';
@@ -157,6 +158,16 @@ export const TEMPLATES: TemplateOption[] = [
     desc: 'Tema sage garden elegan dengan countdown timer, amplop digital 3D flip, buku tamu, dan musik.',
     badgeText: 'GOLD',
   },
+  ...THEMED_TEMPLATES_REGISTRY.map((entry) => ({
+    id: entry.id,
+    name: `${entry.config.label} (Template ${entry.num})`,
+    category: 'Undangan Wedding',
+    tag: entry.config.tagSubtitle,
+    previewRoute: entry.id,
+    image: entry.config.coverImg,
+    desc: entry.config.description,
+    badgeText: entry.badgeTier,
+  })),
   {
     id: 'wisuda-satu',
     name: 'Wisuda Karin (Template Wisuda 1)',
