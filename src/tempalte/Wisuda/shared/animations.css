@@ -1,0 +1,68 @@
+.wisuda-themed-root {
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  background: var(--wbg);
+  color: var(--wink);
+}
+
+.wisuda-serif {
+  font-family: "Playfair Display", Georgia, serif;
+}
+
+.wisuda-script {
+  font-family: "Great Vibes", cursive;
+}
+
+@keyframes w-particle-fall {
+  0% {
+    transform: translate3d(0, -10%, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.85;
+  }
+  88% {
+    opacity: 0.75;
+  }
+  100% {
+    transform: translate3d(18px, 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.w-particle {
+  position: absolute;
+  top: -16px;
+  pointer-events: none;
+  animation-name: w-particle-fall;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+.w-particle.dot {
+  border-radius: 9999px;
+}
+
+.w-particle.petal {
+  border-radius: 75% 25% 70% 30% / 60% 40% 60% 40%;
+}
+
+.w-particle.confetti {
+  border-radius: 2px;
+}
+
+@keyframes w-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.w-music-spin {
+  animation: w-spin 3.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .w-particle,
+  .w-music-spin {
+    animation: none !important;
+  }
+}

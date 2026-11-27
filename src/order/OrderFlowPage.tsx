@@ -25,6 +25,7 @@ import { triggerLoading } from '../components/common/LottieLoader';
 import { getSavedDashboardData, saveDashboardData } from '../dashboard/initialData';
 import { normalizeTemplateId } from '../dashboard/templateHelpers';
 import { THEMED_TEMPLATES_REGISTRY } from '../tempalte/themedRegistry';
+import { WISUDA_THEMED_REGISTRY } from '../tempalte/Wisuda/wisudaRegistry';
 import templateSatuMockupImg from '../tempalte/satu/image.png';
 import templateDuaMockupImg from '../tempalte/dua/image.png';
 import templateTigaMockupImg from '../tempalte/tiga/image.png';
@@ -188,6 +189,16 @@ export const TEMPLATES: TemplateOption[] = [
     desc: 'Tema Black & Gold mewah dan prestisius dengan countdown, live stream, galeri dan amplop ucapan selamat.',
     badgeText: 'GOLD',
   },
+  ...WISUDA_THEMED_REGISTRY.map((entry) => ({
+    id: entry.id,
+    name: `${entry.config.titleLabel} (Template Wisuda ${entry.num})`,
+    category: 'Undangan Wisuda',
+    tag: entry.config.tagSubtitle,
+    previewRoute: entry.id,
+    image: entry.config.coverImg,
+    desc: entry.config.description,
+    badgeText: entry.badgeTier,
+  })),
   {
     id: 'card-atm',
     name: 'Royal ATM Card Invitation',

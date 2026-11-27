@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { getSavedDashboardData } from '../../dashboard/initialData';
-import { formatIndonesianDate } from '../../dashboard/sections/BrideEventSection';
+import { formatIndonesianDate } from '../../utils/dateFormat';
 import type { ThemedTemplateConfig, ThemedBankItem, ThemedStoryItem } from './types';
 
 export interface ThemedTemplateContextValue {

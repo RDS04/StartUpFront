@@ -8,7 +8,7 @@ import { SageBlossomTemplate } from './tempalte/empat/main';
 import { RusticPampasTemplate } from './tempalte/lima/main';
 import { SageGardenTemplate } from './tempalte/enam/main';
 import { findThemedTemplate } from './tempalte/themedRegistry';
-import { WisudaSatuTemplate, WisudaDuaTemplate } from './tempalte/Wisuda';
+import { WisudaSatuTemplate, WisudaDuaTemplate, findWisudaThemedTemplate } from './tempalte/Wisuda';
 import { CardAtmPreviewPage } from './tempalte/CardAtm/CardAtmPreviewPage';
 import { OrderFlowPage } from './order/OrderFlowPage';
 import { DashboardPage } from './dashboard/DashboardPage';
@@ -97,6 +97,8 @@ function resolveCurrentRoute(): PageRoute {
   if (hash.includes('pembayaran') || hash.includes('bayar') || hash.includes('checkout') || hash.includes('rincian-biaya')) return 'pembayaran';
   if (hash.includes('card-atm')) return 'card-atm';
   if (hash.includes('wisuda-dua') || hash.includes('wisuda-2') || hash.includes('yolanda')) return 'wisuda-dua';
+  const wisudaRouteMatch = findWisudaThemedTemplate(hash);
+  if (wisudaRouteMatch) return wisudaRouteMatch.id as PageRoute;
   if (hash.includes('wisuda') || hash.includes('template-wisuda')) return 'wisuda-satu';
   if (hash.includes('login')) return 'login';
   if (hash.includes('register')) return 'register';
@@ -420,6 +422,15 @@ export function App() {
         </div>
       );
     }
+    const wisudaThemedActive = findWisudaThemedTemplate(activeTemplate);
+    if (wisudaThemedActive) {
+      return (
+        <div className="relative min-h-screen" style={{ background: wisudaThemedActive.config.cssVars['--wbg'] }}>
+          {backButton}
+          <wisudaThemedActive.Component isPreview={false} guestName={guestName} />
+        </div>
+      );
+    }
     if (activeTemplate === 'card-atm') {
       return (
         <div className="relative min-h-screen">
@@ -631,6 +642,24 @@ export function App() {
           </button>
         </div>
         <themedPreview.Component isPreview={true} />
+      </div>
+    );
+  }
+
+  const wisudaThemedPreview = findWisudaThemedTemplate(route);
+  if (wisudaThemedPreview) {
+    return (
+      <div className="relative min-h-screen" style={{ background: wisudaThemedPreview.config.cssVars['--wbg'] }}>
+        <div className="fixed top-4 left-4 z-50">
+          <button
+            onClick={() => navigateTo('landing')}
+            className="flex items-center gap-2 px-4 py-2 rounded-full bg-stone-900/85 text-white border border-white/25 shadow-[0_4px_25px_rgba(0,0,0,0.5)] hover:bg-stone-800 hover:scale-105 transition-all text-xs font-semibold backdrop-blur-md cursor-pointer group"
+          >
+            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" />
+            <span>Kembali ke Platform</span>
+          </button>
+        </div>
+        <wisudaThemedPreview.Component isPreview={true} />
       </div>
     );
   }

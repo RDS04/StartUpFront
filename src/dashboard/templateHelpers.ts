@@ -5,6 +5,7 @@ import templateEmpatMockupImg from '../tempalte/empat/image.png';
 import templateLimaMockupImg from '../tempalte/lima/image.webp';
 import templateEnamMockupImg from '../tempalte/enam/image.webp';
 import { THEMED_TEMPLATES_REGISTRY, findThemedTemplate } from '../tempalte/themedRegistry';
+import { WISUDA_THEMED_REGISTRY, findWisudaThemedTemplate } from '../tempalte/Wisuda/wisudaRegistry';
 import wisudaMockupImg from '../tempalte/Wisuda/satu/image.png';
 import wisudaDuaMockupImg from '../tempalte/Wisuda/dua/image.png';
 
@@ -109,6 +110,15 @@ export const MASTER_TEMPLATES: MasterTemplate[] = [
     desc: 'Undangan wisuda mewah dengan detail foto toga dan jadwal acara.',
     image: wisudaDuaMockupImg,
   },
+  ...WISUDA_THEMED_REGISTRY.map((entry) => ({
+    id: entry.id,
+    name: `Template Wisuda ${entry.num} - ${entry.config.titleLabel}`,
+    shortName: `Wisuda ${entry.num}`,
+    category: 'Wisuda' as const,
+    badge: entry.config.tagSubtitle,
+    desc: entry.config.description,
+    image: entry.config.coverImg,
+  })),
 ];
 
 /**
@@ -128,7 +138,13 @@ export function normalizeTemplateId(rawIdOrName?: string | null): string {
     return 'card-atm';
   }
 
-  // 3. Wisuda 2 (Yolanda / Black Gold)
+  // 3. Wisuda 3..102 (Themed Wisuda Registry)
+  const wisudaMatch = findWisudaThemedTemplate(val);
+  if (wisudaMatch) {
+    return wisudaMatch.id;
+  }
+
+  // 3a. Wisuda 2 (Yolanda / Black Gold)
   if (val.includes('wisuda-dua') || val.includes('wisuda-2') || val.includes('yolanda') || val.includes('t-wisuda-2')) {
     return 'wisuda-dua';
   }

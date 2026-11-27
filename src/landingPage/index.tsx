@@ -19,6 +19,7 @@ import { getMyOrders } from '../services/orderService';
 import { getSavedDashboardData, saveDashboardData } from '../dashboard/initialData';
 import { normalizeTemplateId } from '../dashboard/templateHelpers';
 import { findThemedTemplate } from '../tempalte/themedRegistry';
+import { WISUDA_THEMED_REGISTRY } from '../tempalte/Wisuda/wisudaRegistry';
 import { fetchActiveTemplates, type DatabaseTemplate } from '../services/templateService';
 import templateSatuMockupImg from '../tempalte/satu/image.png';
 import templateDuaMockupImg from '../tempalte/dua/image.png';
@@ -508,6 +509,26 @@ export const LandingPage: React.FC<LandingPageProps> = ({
         desc: 'Tema Black & Gold mewah dan prestisius dengan countdown, live stream, galeri dan amplop ucapan selamat.',
         badgeText: 'GOLD',
       };
+    } else {
+      const matchedWisuda = WISUDA_THEMED_REGISTRY.find(
+        (entry) =>
+          entry.shortId === template.id ||
+          entry.id === template.id ||
+          entry.config.themeKey === template.themeStyle
+      );
+      if (matchedWisuda) {
+        targetTmplId = matchedWisuda.id;
+        tmplObj = {
+          id: matchedWisuda.id,
+          name: `${matchedWisuda.config.titleLabel} (Template Wisuda ${matchedWisuda.num})`,
+          category: 'Undangan Wisuda',
+          tag: matchedWisuda.config.tagSubtitle,
+          previewRoute: matchedWisuda.id,
+          image: matchedWisuda.config.coverImg,
+          desc: matchedWisuda.config.description,
+          badgeText: matchedWisuda.badgeTier,
+        };
+      }
     }
 
     targetTmplId = normalizeTemplateId(targetTmplId);

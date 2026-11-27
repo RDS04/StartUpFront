@@ -15,6 +15,7 @@ import { BotanicalLeaves } from './DecorativeBackground';
 import { fetchActiveTemplates, type DatabaseTemplate } from '../services/templateService';
 import { normalizeTemplateId } from '../dashboard/templateHelpers';
 import { THEMED_TEMPLATES_REGISTRY } from '../tempalte/themedRegistry';
+import { WISUDA_THEMED_REGISTRY } from '../tempalte/Wisuda/wisudaRegistry';
 import templateSatuMockupImg from '../tempalte/satu/image.png';
 import templateDuaMockupImg from '../tempalte/dua/image.png';
 import templateTigaMockupImg from '../tempalte/tiga/image.png';
@@ -137,6 +138,17 @@ const templates: TemplateItem[] = [
     mockupImg: wisudaDuaMockupImg,
     tagSubtitle: 'Black Gold Luxury',
   },
+  ...WISUDA_THEMED_REGISTRY.map((entry) => ({
+    id: entry.shortId,
+    title: `${entry.config.titleLabel} (Template Wisuda ${entry.num})`,
+    badge: entry.badgeTier,
+    category: 'Undangan Wisuda' as const,
+    names: entry.config.fullName,
+    date: entry.config.dateBig,
+    themeStyle: entry.config.themeKey,
+    mockupImg: entry.config.coverImg,
+    tagSubtitle: entry.config.tagSubtitle,
+  })),
 ];
 
 interface TemplateSectionProps {

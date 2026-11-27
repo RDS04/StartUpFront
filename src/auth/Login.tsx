@@ -695,7 +695,7 @@ export const Login: React.FC<LoginProps> = ({ initialAlert, onSwitchToRegister, 
       <div className="mt-7 pt-4 border-t border-white/60 flex items-center justify-center">
         <div className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-white/45 backdrop-blur-md border border-white/75 text-[11px] font-semibold text-slate-500 shadow-[0_2px_8px_rgba(0,0,0,0.02),inset_0_1px_1px_rgba(255,255,255,0.9)]">
           <ShieldCheck className="w-3.5 h-3.5 text-emerald-600" />
-          <span>Keamanan akun terenkripsi 256-bit SSL</span>
+          <span>Keamanan akun terenkripsi </span>
         </div>
       </div>
 

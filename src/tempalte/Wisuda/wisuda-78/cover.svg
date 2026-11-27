@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 450" width="600" height="450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="hsl(43,68%,50%)"/>
+      <stop offset="55%" stop-color="hsl(178,62%,17%)"/>
+      <stop offset="100%" stop-color="hsl(178,62%,17%)"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="85%" cy="12%" r="55%">
+      <stop offset="0%" stop-color="hsl(45,85%,84%)" stop-opacity="0.65"/>
+      <stop offset="100%" stop-color="hsl(45,85%,84%)" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="450" fill="url(#bg)"/>
+  <rect width="600" height="450" fill="url(#glow)"/>
+  <rect x="24" y="24" width="552" height="402" rx="26" fill="none" stroke="hsl(45,85%,84%)" stroke-opacity="0.45" stroke-width="2" stroke-dasharray="8 6"/>
+  <g transform="translate(300,145)" fill="none" stroke="hsl(45,85%,84%)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M-75 0 L0 -36 L75 0 L0 36 Z" fill="hsl(45,85%,84%)" fill-opacity="0.18"/>
+    <path d="M-45 16 V48 C-45 64 45 64 45 48 V16"/>
+    <path d="M75 0 V44"/>
+  </g>
+  <text x="300" y="248" text-anchor="middle" font-family="sans-serif" font-size="14" font-weight="800" letter-spacing="4" fill="hsl(45,85%,84%)">TEAL ROYAL</text>
+  <text x="300" y="294" text-anchor="middle" font-family="Georgia, serif" font-size="28" font-weight="700" fill="#ffffff">Naufal Santoso, S.Psi.</text>
+  <text x="300" y="330" text-anchor="middle" font-family="sans-serif" font-size="15" font-weight="600" fill="#f3ead2" opacity="0.9">Sarjana Psikologi - Universitas Cendekia</text>
+</svg>
