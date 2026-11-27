@@ -22,6 +22,15 @@ export interface EnamCouplePerson {
   nickName: string;
   fullName: string;
   parents: string;
+  avatar?: string;
+  instagram?: string;
+}
+
+export interface EnamGiftAddress {
+  recipient?: string;
+  phone?: string;
+  address: string;
+  notes?: string;
 }
 
 export interface EnamEventInfo {
@@ -49,6 +58,7 @@ export interface EnamTemplateDataModel {
   bride: EnamCouplePerson;
   event: EnamEventInfo;
   banks: EnamBankItem[];
+  giftAddress?: EnamGiftAddress;
   gallery: EnamGalleryItem[];
   wishes: EnamWishItem[];
 }

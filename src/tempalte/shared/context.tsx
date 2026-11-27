@@ -138,6 +138,12 @@ export const ThemedTemplateProvider: React.FC<{
       ...config,
       coverImg: dash.groom.avatar || dash.bride.avatar || config.coverImg,
       musicTitle: dash.musicTitle || config.musicTitle,
+      features: {
+        countdown: true,
+        story: Boolean(userStories && userStories.length > 0),
+        amplop: Boolean((userBanks && userBanks.length > 0) || dash.giftAddress?.address),
+        music: true,
+      },
       groom: {
         mono: groomNick.charAt(0).toUpperCase() || config.groom.mono,
         nickName: groomNick,

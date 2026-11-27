@@ -7,6 +7,7 @@ import { CoupleSection } from './sections/CoupleSection';
 import { EventSection } from './sections/EventSection';
 import { LoveStorySection } from './sections/LoveStorySection';
 import { GallerySection } from './sections/GallerySection';
+import { GiftSection } from './sections/GiftSection';
 import { GuestBookSection } from './sections/GuestBookSection';
 import { ClosingSection } from './sections/ClosingSection';
 
@@ -104,6 +105,7 @@ const TemplateLimaInner: React.FC<{
           <EventSection />
           <LoveStorySection />
           <GallerySection onSelectPhoto={setLightboxSrc} />
+          <GiftSection onShowToast={showToast} />
           <GuestBookSection onShowToast={showToast} onReplayCover={handleReplay} />
           <ClosingSection />
         </div>

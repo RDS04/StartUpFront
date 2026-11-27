@@ -1,6 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import { getSavedDashboardData } from '../../dashboard/initialData';
-import { formatIndonesianDate } from '../../dashboard/sections/BrideEventSection';
+import { formatIndonesianDate } from '../../utils/dateFormat';
 import { SAMPLE_DATA_ENAM } from './data';
 import type { EnamBankItem, EnamTemplateDataModel } from './types';
 
@@ -43,7 +43,13 @@ export const TemplateEnamProvider: React.FC<{ isPreview?: boolean; children: Rea
     if (isPreview) return;
     const onStorage = () => setTick((t) => t + 1);
     window.addEventListener('storage', onStorage);
-    return () => window.removeEventListener('storage', onStorage);
+    window.addEventListener('ij_dashboard_update', onStorage);
+    window.addEventListener('ij-dashboard-updated', onStorage);
+    return () => {
+      window.removeEventListener('storage', onStorage);
+      window.removeEventListener('ij_dashboard_update', onStorage);
+      window.removeEventListener('ij-dashboard-updated', onStorage);
+    };
   }, [isPreview]);
 
   void tick;
@@ -86,12 +92,16 @@ export const TemplateEnamProvider: React.FC<{ isPreview?: boolean; children: Rea
         nickName: groomNick,
         fullName: dash.groom.fullName || SAMPLE_DATA_ENAM.groom.fullName,
         parents: dash.groom.parents || SAMPLE_DATA_ENAM.groom.parents,
+        avatar: dash.groom.avatar || undefined,
+        instagram: dash.groom.instagram ? dash.groom.instagram.replace(/^@/, '') : undefined,
       },
       bride: {
         mono: brideNick.charAt(0).toUpperCase() || 'N',
         nickName: brideNick,
         fullName: dash.bride.fullName || SAMPLE_DATA_ENAM.bride.fullName,
         parents: dash.bride.parents || SAMPLE_DATA_ENAM.bride.parents,
+        avatar: dash.bride.avatar || undefined,
+        instagram: dash.bride.instagram ? dash.bride.instagram.replace(/^@/, '') : undefined,
       },
       event: {
         dateLine: formatUpperDateLine(rawAkadDate, SAMPLE_DATA_ENAM.event.dateLine),
@@ -115,6 +125,7 @@ export const TemplateEnamProvider: React.FC<{ isPreview?: boolean; children: Rea
         mapsUrl: dash.event.resepsiMapsUrl || dash.event.akadMapsUrl || dash.event.mapsUrl || SAMPLE_DATA_ENAM.event.mapsUrl,
       },
       banks: userBanks,
+      giftAddress: dash.giftAddress?.address ? dash.giftAddress : undefined,
       gallery: userGallery,
       wishes: SAMPLE_DATA_ENAM.wishes,
     };

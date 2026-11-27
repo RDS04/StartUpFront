@@ -22,6 +22,21 @@ export interface LimaCouplePerson {
   nickName: string;
   fullName: string;
   parents: string;
+  avatar?: string;
+  instagram?: string;
+}
+
+export interface LimaBankItem {
+  bank: string;
+  num: string;
+  name: string;
+}
+
+export interface LimaGiftAddress {
+  recipient?: string;
+  phone?: string;
+  address: string;
+  notes?: string;
 }
 
 export interface LimaEventInfo {
@@ -47,6 +62,8 @@ export interface LimaTemplateDataModel {
   bride: LimaCouplePerson;
   event: LimaEventInfo;
   stories: LimaStoryItem[];
+  banks?: LimaBankItem[];
+  giftAddress?: LimaGiftAddress;
   gallery: LimaGalleryItem[];
   wishes: LimaWishItem[];
 }

@@ -242,6 +242,7 @@ export const saveDashboardData = (data: DashboardData, userId?: string | number,
     const key = getStorageKey(userId);
     localStorage.setItem(key, JSON.stringify(data));
     window.dispatchEvent(new Event('ij-dashboard-updated'));
+    window.dispatchEvent(new Event('ij_dashboard_update'));
   } catch {}
 };
 
