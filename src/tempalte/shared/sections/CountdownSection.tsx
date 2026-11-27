@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useThemedTemplateData } from '../context';
+import { SectionFloral } from '../components/FloralDecor';
 
 interface CountdownSectionProps {
   onShowToast: (msg: string) => void;
@@ -62,7 +63,9 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({ onShowToast 
   };
 
   return (
-    <section className="p-[30px_24px] text-center">
+    <section className="relative overflow-hidden p-[34px_24px] text-center">
+      <SectionFloral variant="default" />
+      <div className="relative z-[1]">
       <p className="tracking-[0.28em] uppercase text-[0.66rem] font-extrabold text-[var(--iprimary)]">
         Menghitung Hari Bahagia
       </p>
@@ -105,6 +108,7 @@ export const CountdownSection: React.FC<CountdownSectionProps> = ({ onShowToast 
         >
           📍 Lihat Lokasi
         </a>
+      </div>
       </div>
     </section>
   );

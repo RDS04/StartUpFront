@@ -18,45 +18,6 @@ export const CoupleSection: React.FC = () => {
           <div className="w-12 h-0.5 bg-[#c5a454] mx-auto rounded-full mt-2" />
         </div>
 
-        {/* Mempelai Wanita (The Bride) */}
-        <div className="flex flex-col items-center text-center space-y-4">
-          <div className="relative w-48 h-60 rounded-t-[100px] rounded-b-2xl p-1.5 bg-gradient-to-b from-[#8f9e7b] to-[#c5a454]/60 shadow-xl overflow-hidden group">
-            <div className="w-full h-full rounded-t-[94px] rounded-b-xl overflow-hidden">
-              <img
-                src={BRIDE_DATA.photoUrl}
-                alt={BRIDE_DATA.fullName}
-                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
-              />
-            </div>
-            <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/80 backdrop-blur-xs flex items-center justify-center text-[#c5a454] shadow-xs">
-              <Sparkles className="w-3 h-3" />
-            </div>
-          </div>
-
-          <div className="space-y-1">
-            <h3 className="font-sage-script text-3xl sm:text-4xl text-[#2a3c2c] leading-tight">
-              {BRIDE_DATA.name}
-            </h3>
-            <h4 className="font-sage-serif font-bold text-sm sm:text-base text-[#1e2c20]">
-              {BRIDE_DATA.fullName}
-            </h4>
-            <p className="text-xs text-[#5f745a] leading-relaxed max-w-xs mx-auto pt-1 font-light">
-              {BRIDE_DATA.childOrder} <br />
-              <strong className="font-semibold text-[#2f4130]">{BRIDE_DATA.father}</strong> <br />
-              &amp; <span className="text-[#3b4e3c]">{BRIDE_DATA.mother}</span>
-            </p>
-          </div>
-        </div>
-
-        {/* Amperstand Divider */}
-        <div className="flex items-center justify-center">
-          <div className="w-12 h-12 rounded-full bg-white border border-[#c5a454]/50 shadow-md flex items-center justify-center">
-            <span className="font-sage-script text-3xl text-[#c5a454] leading-none select-none">
-              &amp;
-            </span>
-          </div>
-        </div>
-
         {/* Mempelai Pria (The Groom) */}
         <div className="flex flex-col items-center text-center space-y-4">
           <div className="relative w-48 h-60 rounded-t-[100px] rounded-b-2xl p-1.5 bg-gradient-to-b from-[#8f9e7b] to-[#c5a454]/60 shadow-xl overflow-hidden group">
@@ -104,6 +65,45 @@ export const CoupleSection: React.FC = () => {
                 </a>
               </div>
             )}
+          </div>
+        </div>
+
+        {/* Amperstand Divider */}
+        <div className="flex items-center justify-center">
+          <div className="w-12 h-12 rounded-full bg-white border border-[#c5a454]/50 shadow-md flex items-center justify-center">
+            <span className="font-sage-script text-3xl text-[#c5a454] leading-none select-none">
+              &amp;
+            </span>
+          </div>
+        </div>
+
+        {/* Mempelai Wanita (The Bride) */}
+        <div className="flex flex-col items-center text-center space-y-4">
+          <div className="relative w-48 h-60 rounded-t-[100px] rounded-b-2xl p-1.5 bg-gradient-to-b from-[#8f9e7b] to-[#c5a454]/60 shadow-xl overflow-hidden group">
+            <div className="w-full h-full rounded-t-[94px] rounded-b-xl overflow-hidden">
+              <img
+                src={BRIDE_DATA.photoUrl}
+                alt={BRIDE_DATA.fullName}
+                className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-500"
+              />
+            </div>
+            <div className="absolute top-2 right-2 w-6 h-6 rounded-full bg-white/80 backdrop-blur-xs flex items-center justify-center text-[#c5a454] shadow-xs">
+              <Sparkles className="w-3 h-3" />
+            </div>
+          </div>
+
+          <div className="space-y-1">
+            <h3 className="font-sage-script text-3xl sm:text-4xl text-[#2a3c2c] leading-tight">
+              {BRIDE_DATA.name}
+            </h3>
+            <h4 className="font-sage-serif font-bold text-sm sm:text-base text-[#1e2c20]">
+              {BRIDE_DATA.fullName}
+            </h4>
+            <p className="text-xs text-[#5f745a] leading-relaxed max-w-xs mx-auto pt-1 font-light">
+              {BRIDE_DATA.childOrder} <br />
+              <strong className="font-semibold text-[#2f4130]">{BRIDE_DATA.father}</strong> <br />
+              &amp; <span className="text-[#3b4e3c]">{BRIDE_DATA.mother}</span>
+            </p>
           </div>
         </div>
       </div>

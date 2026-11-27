@@ -10,8 +10,8 @@ export const CoupleSection: React.FC = () => {
       <p className="text-[var(--isoft)] max-w-[42ch] mx-auto mt-2 mb-6 text-[0.9rem] leading-[1.65]">
         Dengan memohon rahmat dan ridha Tuhan Yang Maha Esa, kami bermaksud menyempurnakan separuh agama dalam ikatan pernikahan.
       </p>
-      <div className="grid grid-cols-1 min-[440px]:grid-cols-[1fr_auto_1fr] gap-3 items-start max-w-[560px] mx-auto justify-items-center min-[440px]:justify-items-stretch">
-        <div className="text-center max-w-[230px]">
+      <div className="flex flex-col items-center gap-5 max-w-[360px] mx-auto">
+        <div className="text-center w-full max-w-[280px]">
           <div className="avatar-ring w-28 h-28 mx-auto mb-3 rounded-full p-[5px] border-2 border-dashed border-[var(--iaccent)] relative">
             <span className="mono absolute inset-[5px] rounded-full bg-[var(--isurface)] border border-[var(--iline)] flex items-center justify-center font-script-enam text-[2.4rem] text-[var(--ideep)]">
               {data.groom.mono}
@@ -28,7 +28,7 @@ export const CoupleSection: React.FC = () => {
           &amp;
         </div>
 
-        <div className="text-center max-w-[230px]">
+        <div className="text-center w-full max-w-[280px]">
           <div className="avatar-ring w-28 h-28 mx-auto mb-3 rounded-full p-[5px] border-2 border-dashed border-[var(--iaccent)] relative">
             <span className="mono absolute inset-[5px] rounded-full bg-[var(--isurface)] border border-[var(--iline)] flex items-center justify-center font-script-enam text-[2.4rem] text-[var(--ideep)]">
               {data.bride.mono}

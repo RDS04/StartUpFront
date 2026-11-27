@@ -56,8 +56,8 @@ const CoupleSection: React.FC = () => {
   const { photos, couple } = useTemplateDuaData();
   return (
     <>
-      <PersonPanel photo={photos.bride} label="The Bride" {...couple.bride} />
       <PersonPanel photo={photos.groom} label="The Groom" {...couple.groom} />
+      <PersonPanel photo={photos.bride} label="The Bride" {...couple.bride} />
     </>
   );
 };

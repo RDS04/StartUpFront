@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useThemedTemplateData } from '../context';
+import { SectionFloral } from '../components/FloralDecor';
 import type { ThemedWishItem } from '../types';
 import { submitRsvp, getPublicRsvps } from '../../../services/rsvpService';
 import { getSavedDashboardData } from '../../../dashboard/initialData';
@@ -113,7 +114,9 @@ export const GuestBookSection: React.FC<GuestBookSectionProps> = ({
   };
 
   return (
-    <section className="p-[30px_24px] text-center">
+    <section className="relative overflow-hidden p-[34px_24px] text-center">
+      <SectionFloral variant="default" />
+      <div className="relative z-[1]">
       <p className="tracking-[0.28em] uppercase text-[0.66rem] font-extrabold text-[var(--iprimary)]">
         Konfirmasi Kehadiran
       </p>
@@ -240,6 +243,7 @@ export const GuestBookSection: React.FC<GuestBookSectionProps> = ({
       >
         ↺ Putar ulang animasi sampul
       </button>
+      </div>
     </section>
   );
 };
