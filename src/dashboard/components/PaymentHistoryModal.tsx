@@ -149,6 +149,10 @@ export const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
                 if (onPaymentSuccess) {
                   onPaymentSuccess(order.id, order.template_id || order.template_name);
                 }
+              } else {
+                if (onCopyText) {
+                  onCopyText('', 'Pembayaran masih berstatus Pending (Menunggu Bayar).');
+                }
               }
             } catch (err: any) {
               console.error('Verify error:', err);
@@ -159,15 +163,37 @@ export const PaymentHistoryModal: React.FC<PaymentHistoryModalProps> = ({
           onPending: () => {
             setPayingOrderId(null);
             if (onCopyText) {
-              onCopyText('', 'Transaksi sedang menunggu pembayaran Anda di Midtrans.');
+              onCopyText('', 'Transaksi berstatus Pending (Menunggu Bayar) di Midtrans.');
             }
           },
           onError: () => {
             setPayingOrderId(null);
             alert('Pembayaran Midtrans dibatalkan atau terjadi kesalahan.');
           },
-          onClose: () => {
-            setPayingOrderId(null);
+          onClose: async () => {
+            setPayingOrderId(order.id);
+            try {
+              const verifyRes = await markOrderPaid(order.id, payRes.order?.midtrans_order_id);
+              if (verifyRes.status) {
+                setLocalOrdersState((prev) =>
+                  prev.map((o) => (o.id === order.id ? { ...o, status: 'paid' } : o))
+                );
+                if (onCopyText) {
+                  onCopyText('', 'Pembayaran berhasil diverifikasi melalui Midtrans!');
+                }
+                if (onPaymentSuccess) {
+                  onPaymentSuccess(order.id, order.template_id || order.template_name);
+                }
+              } else if (onCopyText) {
+                onCopyText('', 'Pembayaran belum selesai — status tetap Pending (Menunggu Bayar).');
+              }
+            } catch {
+              if (onCopyText) {
+                onCopyText('', 'Jendela pembayaran ditutup. Status pesanan tetap Pending (Menunggu Bayar).');
+              }
+            } finally {
+              setPayingOrderId(null);
+            }
           },
         });
       } else if (payRes.redirect_url) {

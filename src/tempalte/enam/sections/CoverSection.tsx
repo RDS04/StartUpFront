@@ -6,6 +6,7 @@ interface CoverSectionProps {
   sectionRef: React.RefObject<HTMLElement | null>;
   guestName: string;
   opened: boolean;
+  isEmbedded?: boolean;
   onOpen: () => void;
 }
 
@@ -13,6 +14,7 @@ export const CoverSection: React.FC<CoverSectionProps> = ({
   sectionRef,
   guestName,
   opened,
+  isEmbedded = false,
   onOpen,
 }) => {
   const { data } = useTemplateEnamData();
@@ -47,7 +49,7 @@ export const CoverSection: React.FC<CoverSectionProps> = ({
   }, []);
 
   return (
-    <section ref={sectionRef} className="cover relative min-h-[600px] flex flex-col" aria-label="Sampul undangan">
+    <section ref={sectionRef} className={`cover relative ${isEmbedded ? 'min-h-[600px]' : 'min-h-[100dvh]'} flex flex-col justify-between`} aria-label="Sampul undangan">
       <div className="hero-img">
         <img
           src={data.coverImg}

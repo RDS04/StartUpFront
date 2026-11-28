@@ -120,13 +120,19 @@ const WisudaThemedInner: React.FC<{
 
   return (
     <div
-      className="wisuda-themed-root min-h-screen w-full relative py-6 px-3 sm:px-5"
+      className={`wisuda-themed-root w-full relative ${
+        isEmbedded
+          ? 'min-h-[600px] py-4 px-3'
+          : opened
+          ? 'min-h-screen py-6 px-3 sm:px-5'
+          : 'min-h-[100dvh] flex items-center justify-center p-0 sm:p-4'
+      }`}
       style={data.cssVars as React.CSSProperties}
     >
       {!opened ? (
-        <div className="max-w-[440px] mx-auto min-h-[82vh] flex items-center justify-center">
+        <div className={`w-full max-w-[440px] mx-auto ${isEmbedded ? 'min-h-[560px]' : 'min-h-[100dvh] sm:min-h-0'} flex items-center justify-center`}>
           <div
-            className="w-full rounded-[28px] overflow-hidden border border-[var(--wline)] shadow-[0_24px_60px_rgba(0,0,0,0.35)] text-center"
+            className={`w-full ${isEmbedded ? 'rounded-[24px]' : 'min-h-[100dvh] sm:min-h-0 sm:rounded-[28px]'} overflow-hidden border border-[var(--wline)] shadow-[0_24px_60px_rgba(0,0,0,0.35)] text-center flex flex-col justify-between`}
             style={{ background: data.coverBg }}
           >
             <div className="relative aspect-[4/4.2] overflow-hidden">
@@ -167,7 +173,7 @@ const WisudaThemedInner: React.FC<{
           </div>
         </div>
       ) : (
-        <div className="max-w-[500px] mx-auto pb-12">
+        <div className="max-w-[500px] mx-auto pb-12 animate-in fade-in duration-500">
           <PosterSection guestName={guestName} />
           <WishWallSection onShowToast={showToast} />
           <MusicPlayer isPlaying={isPlaying} isEmbedded={isEmbedded} onToggle={toggleMusic} />

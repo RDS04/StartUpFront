@@ -85,7 +85,7 @@ export const TemplateEnamProvider: React.FC<{ isPreview?: boolean; children: Rea
         : SAMPLE_DATA_ENAM.gallery;
 
     effectiveData = {
-      coverImg: dash.bride.avatar || dash.groom.avatar || SAMPLE_DATA_ENAM.coverImg,
+      coverImg: SAMPLE_DATA_ENAM.coverImg,
       secondaryImg: dash.groom.avatar || SAMPLE_DATA_ENAM.secondaryImg,
       groom: {
         mono: groomNick.charAt(0).toUpperCase() || 'R',
@@ -115,6 +115,7 @@ export const TemplateEnamProvider: React.FC<{ isPreview?: boolean; children: Rea
         akadTime: dash.event.akadTime || SAMPLE_DATA_ENAM.event.akadTime,
         akadPlace: dash.event.akadPlace || SAMPLE_DATA_ENAM.event.akadPlace,
         akadAddress: dash.event.akadAddress || SAMPLE_DATA_ENAM.event.akadAddress,
+        akadMapsUrl: dash.event.akadMapsUrl || dash.event.mapsUrl || SAMPLE_DATA_ENAM.event.mapsUrl,
         resepsiDay: extractDayNumber(rawResepsiDate, SAMPLE_DATA_ENAM.event.resepsiDay),
         resepsiDate: rawResepsiDate
           ? formatIndonesianDate(rawResepsiDate) || rawResepsiDate
@@ -122,6 +123,7 @@ export const TemplateEnamProvider: React.FC<{ isPreview?: boolean; children: Rea
         resepsiTime: dash.event.resepsiTime || SAMPLE_DATA_ENAM.event.resepsiTime,
         resepsiPlace: dash.event.resepsiPlace || SAMPLE_DATA_ENAM.event.resepsiPlace,
         resepsiAddress: dash.event.resepsiAddress || SAMPLE_DATA_ENAM.event.resepsiAddress,
+        resepsiMapsUrl: dash.event.resepsiMapsUrl || dash.event.mapsUrl || SAMPLE_DATA_ENAM.event.mapsUrl,
         mapsUrl: dash.event.resepsiMapsUrl || dash.event.akadMapsUrl || dash.event.mapsUrl || SAMPLE_DATA_ENAM.event.mapsUrl,
       },
       banks: userBanks,

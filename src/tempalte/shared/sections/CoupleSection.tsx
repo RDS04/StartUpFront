@@ -27,21 +27,36 @@ export const CoupleSection: React.FC = () => {
           {role}
         </span>
 
-        <div className="relative w-32 h-32 mx-auto mb-4">
-          <div className="absolute inset-0 rounded-full border-2 border-dashed border-[var(--iaccent)] animate-[spin_28s_linear_infinite]" />
-          <div className="absolute inset-1.5 rounded-full border border-[var(--iline)] bg-[var(--ibg2)] p-1 shadow-inner overflow-hidden">
-            {person.avatar ? (
-              <img
-                src={person.avatar}
-                alt={person.fullName}
-                className="w-full h-full rounded-full object-cover object-top"
-              />
-            ) : (
-              <span className="w-full h-full rounded-full bg-[var(--isurface)] flex items-center justify-center font-script-themed text-[2.6rem] text-[var(--ideep)]">
-                {person.mono}
-              </span>
-            )}
+        <div className="relative w-44 h-44 sm:w-48 sm:h-48 mx-auto mb-5 group">
+          {/* Soft Pulsing Aura */}
+          <div
+            className="absolute -inset-2 rounded-full opacity-35 blur-md animate-pulse pointer-events-none"
+            style={{ background: 'radial-gradient(circle, var(--iaccent), transparent 70%)' }}
+          />
+          {/* Outer Ornate Rotating Ring */}
+          <div className="absolute inset-0 rounded-full border-2 border-dashed border-[var(--iaccent)] animate-[spin_28s_linear_infinite] pointer-events-none" />
+          {/* Inner Counter-Rotating Dotted Ring */}
+          <div className="absolute inset-1.5 rounded-full border border-dotted border-[var(--iprimary)]/60 animate-[spin_20s_linear_infinite_reverse] pointer-events-none" />
+          {/* Stationary Portrait */}
+          <div className="relative z-[1] w-full h-full rounded-full p-2.5">
+            <div className="w-full h-full rounded-full border-2 border-[var(--iline)] bg-[var(--ibg2)] shadow-[0_12px_28px_rgba(0,0,0,0.12)] overflow-hidden transition-transform duration-500 group-hover:scale-[1.03]">
+              {person.avatar ? (
+                <img
+                  src={person.avatar}
+                  alt={person.fullName}
+                  className="w-full h-full rounded-full object-cover object-top"
+                />
+              ) : (
+                <span className="w-full h-full rounded-full bg-[var(--isurface)] flex items-center justify-center font-script-themed text-[3.2rem] text-[var(--ideep)]">
+                  {person.mono}
+                </span>
+              )}
+            </div>
           </div>
+          {/* Floating Sparkle Accent */}
+          <span className="floral-petal-float absolute top-2 right-2 z-[2] w-7 h-7 rounded-full bg-[var(--isurface)] border border-[var(--iline)] shadow-md flex items-center justify-center text-[var(--iaccent)]">
+            <Sparkles className="w-3.5 h-3.5" />
+          </span>
         </div>
 
         <h3 className="font-serif-themed text-[1.32rem] font-bold text-[var(--iink)] m-0 leading-snug">

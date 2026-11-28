@@ -46,7 +46,7 @@ const MempelaiSection: React.FC = () => {
             />
           </div>
 
-          <div className="relative mx-auto w-36 h-36">
+          <div className="relative mx-auto w-44 h-44 sm:w-48 sm:h-48">
             <div className="absolute inset-0 rounded-full border-2 border-[#D8C7B2] animate-pulse-gentle" />
             <div className="absolute inset-1.5 rounded-full border border-[#8B263E]/40" />
             <img
@@ -105,7 +105,7 @@ const MempelaiSection: React.FC = () => {
             />
           </div>
 
-          <div className="relative mx-auto w-36 h-36">
+          <div className="relative mx-auto w-44 h-44 sm:w-48 sm:h-48">
             <div className="absolute inset-0 rounded-full border-2 border-[#D8C7B2] animate-pulse-gentle" />
             <div className="absolute inset-1.5 rounded-full border border-[#8B263E]/40" />
             <img

@@ -217,12 +217,28 @@ export function findWisudaThemedTemplate(val?: string | null): WisudaThemedRegis
   if (!val) return undefined;
   const low = val.toLowerCase().trim();
   const cleanHash = low.replace(/^#\/?/, '').split('?')[0].trim();
-  return WISUDA_THEMED_REGISTRY.find(
+
+  // 1. Exact ID / shortId / themeKey match
+  const exact = WISUDA_THEMED_REGISTRY.find(
     (entry) =>
       cleanHash === entry.id ||
       cleanHash === entry.shortId ||
-      low.includes(entry.id) ||
-      low.includes(entry.shortId) ||
-      low.includes(entry.config.titleLabel.toLowerCase())
+      low === entry.id ||
+      low === entry.shortId ||
+      low === entry.config.themeKey.toLowerCase()
+  );
+  if (exact) return exact;
+
+  // 2. Boundary-safe numeric match: wisuda-30 -> num 30 (never matches wisuda-3)
+  const numMatch = cleanHash.match(/(?:^|[^a-z0-9])(?:t-)?wisuda-(\d+)(?:$|[^0-9])/);
+  if (numMatch) {
+    const num = Number(numMatch[1]);
+    const byNum = WISUDA_THEMED_REGISTRY.find((entry) => entry.num === num);
+    if (byNum) return byNum;
+  }
+
+  // 3. Fallback by titleLabel
+  return WISUDA_THEMED_REGISTRY.find((entry) =>
+    low.includes(entry.config.titleLabel.toLowerCase())
   );
 }

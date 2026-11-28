@@ -472,7 +472,7 @@ export const TemplateSection: React.FC<TemplateSectionProps> = ({
 }) => {
   const [activeFilter, setActiveFilter] = useState('Undangan Wedding');
   const [searchQuery, setSearchQuery] = useState('');
-  const [isExpanded, setIsExpanded] = useState(false);
+  const [visibleCount, setVisibleCount] = useState(6);
   const gridContainerRef = useRef<HTMLDivElement>(null);
 
   const [localDbTemplates, setLocalDbTemplates] = useState<DatabaseTemplate[] | null>(null);
@@ -563,8 +563,9 @@ export const TemplateSection: React.FC<TemplateSectionProps> = ({
     return matchSearch && item.badge === activeFilter;
   });
 
-  // Tampilkan 6 item di awal (3 ke kanan x 2 ke bawah = 6). Jika expand atau item <= 6, tampilkan semua
-  const displayedTemplates = isExpanded ? filteredTemplates : filteredTemplates.slice(0, 6);
+  // Tampilkan 6 item di awal; saat diperluas muat bertahap (+12) agar render tetap ringan
+  const displayedTemplates = filteredTemplates.slice(0, visibleCount);
+  const remainingCount = Math.max(0, filteredTemplates.length - visibleCount);
 
   return (
     <section id="template" className="relative pt-10 sm:pt-14 pb-24 scroll-mt-20 overflow-hidden section-performance">
@@ -807,7 +808,7 @@ export const TemplateSection: React.FC<TemplateSectionProps> = ({
                   displayedTemplates.map((item) => (
                   <div
                     key={item.id}
-                    className="group rounded-3xl bg-white/90 backdrop-blur-sm border border-slate-200/80 shadow-[0_12px_30px_-5px_rgba(0,0,0,0.06)] hover:shadow-[0_25px_60px_-10px_rgba(20,77,49,0.15)] hover:-translate-y-2 transition-all duration-300 p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden"
+                    className="group rounded-3xl bg-white border border-slate-200/80 shadow-[0_12px_30px_-5px_rgba(0,0,0,0.06)] hover:shadow-[0_20px_45px_-10px_rgba(20,77,49,0.14)] hover:-translate-y-1 transition-all duration-200 p-4 sm:p-5 flex flex-col justify-between relative overflow-hidden"
                   >
                     
                     {/* 3D Showcase Card Mockup */}
@@ -840,7 +841,7 @@ export const TemplateSection: React.FC<TemplateSectionProps> = ({
 
                         {/* Subtle Category Pill Overlay */}
                         <div className="absolute bottom-2 inset-x-2.5 z-20 pointer-events-none">
-                          <div className="bg-slate-950/85 backdrop-blur-md px-2.5 py-1 rounded-xl border border-white/20 shadow-xs flex items-center justify-between text-white">
+                          <div className="bg-slate-950/85 px-2.5 py-1 rounded-xl border border-white/20 shadow-xs flex items-center justify-between text-white">
                             <span className="text-[10px] font-semibold text-slate-100">
                               {item.category === 'Undangan Wisuda' || item.category === 'Wisuda'
                                 ? 'Undangan Wisuda'
@@ -890,27 +891,31 @@ export const TemplateSection: React.FC<TemplateSectionProps> = ({
 
             {/* Show More / Show Less Toggle Button */}
             {filteredTemplates.length > 6 && (
-              <div className="mt-6 pt-2 flex flex-col items-center justify-center gap-2">
-                <button
-                  type="button"
-                  onClick={() => setIsExpanded(!isExpanded)}
-                  className="px-6 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-300 flex items-center gap-2 active:scale-95 cursor-pointer"
-                >
-                  <span>
-                    {isExpanded
-                      ? 'Tampilkan Lebih Sedikit'
-                      : `Tampilkan Lebih Banyak (${filteredTemplates.length - 6} Desain Lainnya)`}
-                  </span>
-                  <ChevronDown
-                    className={`w-4 h-4 text-slate-600 transform transition-transform duration-300 ${
-                      isExpanded ? 'rotate-180' : ''
-                    }`}
-                  />
-                </button>
-                <p className="text-[11px] text-slate-500 font-medium text-center">
-                  {isExpanded
-                    ? 'Semua template telah ditampilkan. Anda dapat scroll pada katalog.'
-                    : `Menampilkan 6 desain awal (3 kolom x 2 baris). Klik tombol untuk melihat ${filteredTemplates.length - 6} desain lainnya.`}
+              <div className="mt-6 pt-2 flex flex-wrap items-center justify-center gap-2.5">
+                {remainingCount > 0 && (
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 12)}
+                    className="px-6 py-2.5 rounded-full bg-white hover:bg-slate-50 border border-slate-300 text-slate-800 font-bold text-xs sm:text-sm shadow-md hover:shadow-lg transition-all duration-200 flex items-center gap-2 active:scale-95 cursor-pointer"
+                  >
+                    <span>
+                      Tampilkan Lebih Banyak ({Math.min(12, remainingCount)} dari {remainingCount} Lainnya)
+                    </span>
+                    <ChevronDown className="w-4 h-4 text-slate-600" />
+                  </button>
+                )}
+                {visibleCount > 6 && (
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount(6)}
+                    className="px-5 py-2.5 rounded-full bg-slate-100 hover:bg-slate-200 border border-slate-200 text-slate-700 font-bold text-xs sm:text-sm transition-all duration-200 flex items-center gap-1.5 active:scale-95 cursor-pointer"
+                  >
+                    <span>Tampilkan Lebih Sedikit</span>
+                    <ChevronDown className="w-4 h-4 text-slate-600 rotate-180" />
+                  </button>
+                )}
+                <p className="w-full text-[11px] text-slate-500 font-medium text-center mt-0.5">
+                  Menampilkan {displayedTemplates.length} dari {filteredTemplates.length} desain template.
                 </p>
               </div>
             )}

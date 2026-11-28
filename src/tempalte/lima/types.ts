@@ -47,11 +47,13 @@ export interface LimaEventInfo {
   akadTime: string;
   akadPlace: string;
   akadAddress: string;
+  akadMapsUrl?: string;
   resepsiDay: string;
   resepsiDate: string;
   resepsiTime: string;
   resepsiPlace: string;
   resepsiAddress: string;
+  resepsiMapsUrl?: string;
   mapsUrl: string;
 }
 

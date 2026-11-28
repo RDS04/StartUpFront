@@ -565,16 +565,33 @@ export const OrderFlowPage: React.FC<OrderFlowPageProps> = ({
   };
 
   const handleMarkPaymentSuccess = async (orderId?: number | null, midtransOrderId?: string | null) => {
-    triggerLoading(true, 'Memverifikasi Pembayaran...', 'Mengonfirmasi status transaksi & mengaktifkan pesanan...');
+    triggerLoading(true, 'Memverifikasi Pembayaran...', 'Mengonfirmasi status transaksi dari Midtrans...');
     const targetId = orderId || activeCreatedOrderId;
+    let isVerifiedPaid = false;
+
     if (targetId) {
       try {
-        await markOrderPaid(targetId, midtransOrderId);
+        const verifyRes = await markOrderPaid(targetId, midtransOrderId);
+        isVerifiedPaid = Boolean(verifyRes?.status);
       } catch (err) {
         console.error('Mark paid err:', err);
       }
     }
+
     triggerLoading(false);
+
+    if (!isVerifiedPaid) {
+      try {
+        sessionStorage.removeItem('ij_order_paid');
+        window.dispatchEvent(new CustomEvent('ij_order_state_change', { detail: { isPaid: false } }));
+      } catch {}
+      setPaymentNotice({
+        type: 'pending',
+        message: 'Status pembayaran masih Pending (Menunggu Pembayaran). Silakan selesaikan pembayaran melalui Midtrans atau cek di Riwayat Pembayaran Dashboard.',
+      });
+      return;
+    }
+
     setIsSuccessModalOpen(true);
     triggerConfetti();
     try {
@@ -638,9 +655,12 @@ export const OrderFlowPage: React.FC<OrderFlowPageProps> = ({
           },
           onPending: () => {
             triggerLoading(false);
+            try {
+              sessionStorage.removeItem('ij_order_paid');
+            } catch {}
             setPaymentNotice({
               type: 'pending',
-              message: 'Transaksi sedang menunggu penyelesaian pembayaran di Midtrans.'
+              message: 'Pembayaran berstatus Pending (Menunggu Bayar). Silakan selesaikan pembayaran di Midtrans atau lanjutkan nanti lewat Riwayat Pembayaran di Dashboard.'
             });
           },
           onError: () => {
@@ -650,11 +670,24 @@ export const OrderFlowPage: React.FC<OrderFlowPageProps> = ({
               message: 'Pembayaran Midtrans dibatalkan atau terjadi kesalahan.'
             });
           },
-          onClose: () => {
+          onClose: async () => {
+            triggerLoading(true, 'Mengecek Status Pembayaran...', 'Memeriksa status transaksi di Midtrans...');
+            try {
+              if (orderId) {
+                const verifyRes = await markOrderPaid(orderId, res.order?.midtrans_order_id);
+                if (verifyRes?.status) {
+                  await handleMarkPaymentSuccess(orderId, res.order?.midtrans_order_id);
+                  return;
+                }
+              }
+            } catch {}
             triggerLoading(false);
+            try {
+              sessionStorage.removeItem('ij_order_paid');
+            } catch {}
             setPaymentNotice({
-              type: 'info',
-              message: 'Jendela pembayaran Midtrans ditutup. Silakan tekan tombol "Bayar Sekarang" kembali jika ingin melanjutkan.'
+              type: 'pending',
+              message: 'Jendela Midtrans ditutup — pesanan tersimpan sebagai Pending (Menunggu Bayar). Anda dapat melanjutkan pembayaran kapan saja dari Riwayat Pembayaran Dashboard.'
             });
           }
         });

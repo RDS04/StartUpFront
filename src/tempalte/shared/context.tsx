@@ -136,7 +136,7 @@ export const ThemedTemplateProvider: React.FC<{
 
     effectiveData = {
       ...config,
-      coverImg: dash.groom.avatar || dash.bride.avatar || config.coverImg,
+      coverImg: config.coverImg,
       musicTitle: dash.musicTitle || config.musicTitle,
       features: {
         countdown: true,

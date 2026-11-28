@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import './lima.css';
 import { TemplateLimaProvider, useTemplateLimaData } from './context';
 import { LightboxModal } from './components/LightboxModal';
@@ -57,6 +57,15 @@ const TemplateLimaInner: React.FC<{
   const marqueeRef = useRef<HTMLDivElement>(null);
   const coverRef = useRef<HTMLElement>(null);
 
+  useEffect(() => {
+    if (isEmbedded) return;
+    document.body.style.overflow = opened ? '' : 'hidden';
+    if (!opened) window.scrollTo(0, 0);
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [opened, isEmbedded]);
+
   const showToast = (msg: string) => {
     setToastMsg(msg);
     if (toastTimerRef.current) window.clearTimeout(toastTimerRef.current);
@@ -68,8 +77,8 @@ const TemplateLimaInner: React.FC<{
     setOpened(true);
     showToast('Undangan dibuka — selamat datang! 🎉');
     window.setTimeout(() => {
-      marqueeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 950);
+      marqueeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
   };
 
   const handleReplay = () => {
@@ -81,10 +90,22 @@ const TemplateLimaInner: React.FC<{
   const marqueeText = `${data.groom.nickName} ✦ ${data.bride.nickName} ✦ ${data.event.dateLine} ✦ ${data.event.akadPlace} ✦ i say yes ✦ `;
 
   return (
-    <div className={isEmbedded ? 'w-full' : 'min-h-screen bg-[#2a1c14] py-4 sm:py-8 px-2 sm:px-4 flex justify-center items-start'}>
+    <div
+      className={
+        isEmbedded
+          ? 'w-full'
+          : opened
+          ? 'min-h-screen bg-[#2a1c14] py-4 sm:py-8 px-2 sm:px-4 flex justify-center items-start transition-all duration-500'
+          : 'min-h-[100dvh] bg-[#2a1c14] flex justify-center items-stretch'
+      }
+    >
       <div
         className={`w-full ${
-          isEmbedded ? 'max-w-full' : 'max-w-[470px] rounded-[34px] shadow-[0_30px_80px_rgba(30,40,25,0.45)] border border-black/10'
+          isEmbedded
+            ? 'max-w-full'
+            : opened
+            ? 'max-w-[470px] sm:rounded-[34px] shadow-[0_30px_80px_rgba(30,40,25,0.45)] border border-black/10'
+            : 'max-w-[470px] min-h-[100dvh]'
         } overflow-hidden relative bg-[#faf1e2]`}
       >
         <div className={`tpl-lima text-[15px] ${opened ? 'opened' : ''}`}>
@@ -92,22 +113,27 @@ const TemplateLimaInner: React.FC<{
             sectionRef={coverRef}
             guestName={guestName}
             opened={opened}
+            isEmbedded={isEmbedded}
             onOpen={handleOpen}
           />
 
-          <div ref={marqueeRef} className="marquee overflow-hidden border-y border-[var(--iline)] bg-[var(--ibg2)] py-2.5 whitespace-nowrap" aria-hidden="true">
-            <span className="track font-serif-lima italic text-[0.95rem] text-[var(--iprimary)]">
-              {marqueeText + marqueeText + marqueeText + marqueeText}
-            </span>
-          </div>
+          {opened && (
+            <div className="animate-in fade-in duration-500">
+              <div ref={marqueeRef} className="marquee overflow-hidden border-y border-[var(--iline)] bg-[var(--ibg2)] py-2.5 whitespace-nowrap" aria-hidden="true">
+                <span className="track font-serif-lima italic text-[0.95rem] text-[var(--iprimary)]">
+                  {marqueeText + marqueeText + marqueeText + marqueeText}
+                </span>
+              </div>
 
-          <CoupleSection />
-          <EventSection />
-          <LoveStorySection />
-          <GallerySection onSelectPhoto={setLightboxSrc} />
-          <GiftSection onShowToast={showToast} />
-          <GuestBookSection onShowToast={showToast} onReplayCover={handleReplay} />
-          <ClosingSection />
+              <CoupleSection />
+              <EventSection />
+              <LoveStorySection />
+              <GallerySection onSelectPhoto={setLightboxSrc} />
+              <GiftSection onShowToast={showToast} />
+              <GuestBookSection onShowToast={showToast} onReplayCover={handleReplay} />
+              <ClosingSection />
+            </div>
+          )}
         </div>
       </div>
 

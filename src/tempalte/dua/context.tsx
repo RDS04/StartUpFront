@@ -92,7 +92,7 @@ export const TemplateDuaProvider: React.FC<{
         ...PHOTOS,
         groom: groomPhoto,
         bride: bridePhoto,
-        cover: coverPhoto,
+        cover: PHOTOS.cover,
         quoteArch: bridePhoto || PHOTOS.quoteArch,
         closing: groomPhoto || PHOTOS.closing,
       },

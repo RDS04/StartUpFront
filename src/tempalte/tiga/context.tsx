@@ -37,7 +37,7 @@ export const TemplateTigaProvider: React.FC<{
     const dash = getSavedDashboardData();
     const groomPhoto = dash.groom.avatar || ASSETS.groomPhoto;
     const bridePhoto = dash.bride.avatar || ASSETS.bridePhoto;
-    const coupleCover = dash.bride.avatar || dash.groom.avatar || ASSETS.coupleCover;
+    const coupleCover = ASSETS.coupleCover;
 
     const startDateStr = dash.event.startDate || dash.event.date || '';
     const endDateStr = dash.event.endDate || dash.event.date || '';

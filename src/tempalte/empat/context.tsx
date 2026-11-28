@@ -113,7 +113,7 @@ export const TemplateEmpatProvider: React.FC<{
   if (!isPreview || hasUserCustomData) {
     const groomPhoto = dash.groom.avatar || SAMPLE_EMPAT_DATA.groom.photoUrl;
     const bridePhoto = dash.bride.avatar || SAMPLE_EMPAT_DATA.bride.photoUrl;
-    const coupleCover = dash.bride.avatar || dash.groom.avatar || SAMPLE_EMPAT_DATA.assets.coupleCover;
+    const coupleCover = SAMPLE_EMPAT_DATA.assets.coupleCover;
 
     const parseDateParts = (dateStr?: string) => {
       if (!dateStr) return { dayName: 'Sabtu', dayNumber: '24', monthName: 'Oktober', year: '2026' };

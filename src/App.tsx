@@ -1,17 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, lazy, Suspense } from 'react';
 import { LandingPage } from './landingPage';
-import { AuthPage } from './auth';
-import { RusticBlossomTemplate } from './tempalte/satu/main';
-import { DustyRoseTemplate } from './tempalte/dua/main';
-import { MinangMaroonTemplate } from './tempalte/tiga/main';
-import { SageBlossomTemplate } from './tempalte/empat/main';
-import { RusticPampasTemplate } from './tempalte/lima/main';
-import { SageGardenTemplate } from './tempalte/enam/main';
 import { findThemedTemplate } from './tempalte/themedRegistry';
-import { WisudaSatuTemplate, WisudaDuaTemplate, findWisudaThemedTemplate } from './tempalte/Wisuda';
-import { CardAtmPreviewPage } from './tempalte/CardAtm/CardAtmPreviewPage';
-import { OrderFlowPage } from './order/OrderFlowPage';
-import { DashboardPage } from './dashboard/DashboardPage';
+import { findWisudaThemedTemplate } from './tempalte/Wisuda';
+
+const AuthPage = lazy(() => import('./auth').then((m) => ({ default: m.AuthPage })));
+const RusticBlossomTemplate = lazy(() => import('./tempalte/satu/main').then((m) => ({ default: m.RusticBlossomTemplate })));
+const DustyRoseTemplate = lazy(() => import('./tempalte/dua/main').then((m) => ({ default: m.DustyRoseTemplate })));
+const MinangMaroonTemplate = lazy(() => import('./tempalte/tiga/main').then((m) => ({ default: m.MinangMaroonTemplate })));
+const SageBlossomTemplate = lazy(() => import('./tempalte/empat/main').then((m) => ({ default: m.SageBlossomTemplate })));
+const RusticPampasTemplate = lazy(() => import('./tempalte/lima/main').then((m) => ({ default: m.RusticPampasTemplate })));
+const SageGardenTemplate = lazy(() => import('./tempalte/enam/main').then((m) => ({ default: m.SageGardenTemplate })));
+const WisudaSatuTemplate = lazy(() => import('./tempalte/Wisuda/satu/satu').then((m) => ({ default: m.WisudaSatuTemplate })));
+const WisudaDuaTemplate = lazy(() => import('./tempalte/Wisuda/dua/main').then((m) => ({ default: m.WisudaDuaTemplate })));
+const CardAtmPreviewPage = lazy(() => import('./tempalte/CardAtm/CardAtmPreviewPage').then((m) => ({ default: m.CardAtmPreviewPage })));
+const OrderFlowPage = lazy(() => import('./order/OrderFlowPage').then((m) => ({ default: m.OrderFlowPage })));
+const DashboardPage = lazy(() => import('./dashboard/DashboardPage').then((m) => ({ default: m.DashboardPage })));
 import { ArrowLeft, X, Lock, CreditCard } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { getSavedAuthUser, getAuthToken, fetchCurrentUser, logoutAuth, type AuthUser } from './services/authService';
@@ -131,7 +134,7 @@ function resolveCurrentRoute(): PageRoute {
   return 'landing';
 }
 
-export function App() {
+function AppContent() {
   const [route, setRoute] = useState<PageRoute>(() => resolveCurrentRoute());
   const [orderFlowStep, setOrderFlowStep] = useState<1 | 2 | 3>(3);
 
@@ -925,6 +928,20 @@ export function App() {
       {/* Global Lottie Loading Animation Overlay */}
       <GlobalLoadingOverlay />
     </>
+  );
+}
+
+export function App() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center bg-[#faf7f2] text-stone-600 text-sm font-semibold">
+          Memuat halaman...
+        </div>
+      }
+    >
+      <AppContent />
+    </Suspense>
   );
 }
 

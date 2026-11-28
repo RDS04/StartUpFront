@@ -145,12 +145,12 @@ export function normalizeTemplateId(rawIdOrName?: string | null): string {
   }
 
   // 3a. Wisuda 2 (Yolanda / Black Gold)
-  if (val.includes('wisuda-dua') || val.includes('wisuda-2') || val.includes('yolanda') || val.includes('t-wisuda-2')) {
+  if (val.includes('wisuda-dua') || /(?:^|[^a-z0-9])(?:t-)?wisuda-2(?:$|[^0-9])/.test(val) || val.includes('yolanda')) {
     return 'wisuda-dua';
   }
 
   // 4. Wisuda 1 (Karin / Modern)
-  if (val.includes('wisuda-satu') || val.includes('wisuda-1') || val.includes('karin') || val.includes('t-wisuda-1') || val.includes('wisuda')) {
+  if (val.includes('wisuda-satu') || /(?:^|[^a-z0-9])(?:t-)?wisuda-1(?:$|[^0-9])/.test(val) || val.includes('karin') || val.includes('wisuda')) {
     return 'wisuda-satu';
   }
 

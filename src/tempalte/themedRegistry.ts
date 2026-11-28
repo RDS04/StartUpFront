@@ -254,13 +254,21 @@ export const THEMED_TEMPLATES_REGISTRY: ThemedRegistryEntry[] = [
 export function findThemedTemplate(idOrRoute?: string | null): ThemedRegistryEntry | undefined {
   if (!idOrRoute) return undefined;
   const val = String(idOrRoute).trim().toLowerCase();
-  return THEMED_TEMPLATES_REGISTRY.find(
+  const cleanHash = val.replace(/^#\/?/, '').split('?')[0].trim();
+  const exact = THEMED_TEMPLATES_REGISTRY.find(
     (t) =>
+      t.id === cleanHash ||
+      t.shortId === cleanHash ||
       t.id === val ||
       t.shortId === val ||
       t.folder === val ||
-      t.config.themeKey === val ||
-      val.includes(t.id) ||
+      t.config.themeKey === val
+  );
+  if (exact) return exact;
+
+  return THEMED_TEMPLATES_REGISTRY.find(
+    (t) =>
+      new RegExp(`(?:^|[^a-z0-9])${t.id}(?:$|[^a-z0-9])`).test(val) ||
       val.includes(`template/${t.folder}`)
   );
 }

@@ -117,26 +117,6 @@ export const GuestBookSection: React.FC<GuestBookSectionProps> = ({
       <p className="tracking-[0.28em] uppercase text-[0.66rem] font-extrabold text-[var(--iprimary)]">Buku Tamu</p>
       <h2 className="font-serif-enam text-[1.7rem] mt-2 mb-0 font-bold">Buku Tamu &amp; RSVP</h2>
       <div className="rule" />
-      <div className="flex justify-center gap-[26px] flex-wrap mt-4">
-        <div className="text-center">
-          <b className="font-serif-enam text-[1.5rem] text-[var(--ideep)] block leading-none">{totalConfirmed}</b>
-          <span className="text-[0.68rem] tracking-[0.1em] uppercase text-[var(--isoft)] font-bold">
-            Tamu Terkonfirmasi
-          </span>
-        </div>
-        <div className="text-center">
-          <b className="font-serif-enam text-[1.5rem] text-[var(--ideep)] block leading-none">{hadirSession}</b>
-          <span className="text-[0.68rem] tracking-[0.1em] uppercase text-[var(--isoft)] font-bold">
-            Hadir (sesi ini)
-          </span>
-        </div>
-        <div className="text-center">
-          <b className="font-serif-enam text-[1.5rem] text-[var(--ideep)] block leading-none">{wishes.length}</b>
-          <span className="text-[0.68rem] tracking-[0.1em] uppercase text-[var(--isoft)] font-bold">
-            Ucapan Masuk
-          </span>
-        </div>
-      </div>
 
       <form
         onSubmit={handleSubmitRsvp}

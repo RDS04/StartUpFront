@@ -596,7 +596,7 @@ export const DashboardPage: React.FC<DashboardPageProps> = ({
       />
 
       {/* Main Content Layout Container */}
-      <div className="flex-1 flex flex-col md:flex-row max-w-7xl w-full mx-auto p-4 sm:p-6 gap-6 items-start">
+      <div className="flex-1 flex flex-col lg:flex-row max-w-7xl w-full mx-auto p-3 sm:p-6 gap-4 sm:gap-6 items-start overflow-x-hidden">
         {/* Sidebar Nav & Status Quota */}
         <DashboardSidebar
           activeTab={activeTab}

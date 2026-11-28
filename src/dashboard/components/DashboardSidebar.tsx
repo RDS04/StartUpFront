@@ -81,9 +81,9 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
   return (
     <>
       {/* ============================================================== */}
-      {/* 📱 MOBILE VIEW NAVIGATION: Sleek Horizontal Pills + Quick Hub  */}
+      {/* 📱 MOBILE & TABLET VIEW NAVIGATION: Sleek Horizontal Pills + Quick Hub */}
       {/* ============================================================== */}
-      <div className="md:hidden w-full flex flex-col gap-2.5 mb-1">
+      <div className="lg:hidden w-full flex flex-col gap-2.5 mb-1">
         {/* Horizontal Scrollable Navigation Pills */}
         <div className="bg-stone-100/90 backdrop-blur-md p-1.5 rounded-2xl border border-stone-200/80 shadow-xs">
           <div className="flex items-center gap-1.5 overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden py-0.5 px-0.5">
@@ -232,7 +232,7 @@ export const DashboardSidebar: React.FC<DashboardSidebarProps> = ({
       {/* ============================================================== */}
       {/* 🖥️ DESKTOP VIEW SIDEBAR: Full Vertical Navigation Column       */}
       {/* ============================================================== */}
-      <aside className="hidden md:flex w-64 flex-shrink-0 flex-col gap-2 md:sticky md:top-20 md:self-start md:max-h-[calc(100vh-6rem)] md:overflow-y-auto pr-1 pb-4 select-none [-ms-overflow-style:none] [scrollbar-width:thin] [&::-webkit-scrollbar]:w-1.5 [&::-webkit-scrollbar-thumb]:bg-stone-300/80 [&::-webkit-scrollbar-thumb]:rounded-full hover:[&::-webkit-scrollbar-thumb]:bg-stone-400 [&::-webkit-scrollbar-track]:bg-transparent">
+      <aside className="hidden lg:flex w-64 flex-shrink-0 flex-col gap-2 lg:sticky lg:top-20 lg:self-start lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto pr-1 pb-4 select-none no-scrollbar">
         {/* Tab Navigation Buttons */}
         <div className="flex flex-col gap-1.5 w-full">
           {navItems.map((item) => {

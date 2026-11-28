@@ -79,7 +79,7 @@ export const TemplateLimaProvider: React.FC<{ isPreview?: boolean; children: Rea
         : SAMPLE_DATA_LIMA.gallery;
 
     effectiveData = {
-      coverImg: dash.bride.avatar || dash.groom.avatar || SAMPLE_DATA_LIMA.coverImg,
+      coverImg: SAMPLE_DATA_LIMA.coverImg,
       secondaryImg: dash.groom.avatar || SAMPLE_DATA_LIMA.secondaryImg,
       groom: {
         mono: groomNick.charAt(0).toUpperCase() || 'A',
@@ -107,6 +107,7 @@ export const TemplateLimaProvider: React.FC<{ isPreview?: boolean; children: Rea
         akadTime: dash.event.akadTime || SAMPLE_DATA_LIMA.event.akadTime,
         akadPlace: dash.event.akadPlace || SAMPLE_DATA_LIMA.event.akadPlace,
         akadAddress: dash.event.akadAddress || SAMPLE_DATA_LIMA.event.akadAddress,
+        akadMapsUrl: dash.event.akadMapsUrl || dash.event.mapsUrl || SAMPLE_DATA_LIMA.event.mapsUrl,
         resepsiDay: extractDayNumber(rawResepsiDate, SAMPLE_DATA_LIMA.event.resepsiDay),
         resepsiDate: rawResepsiDate
           ? formatIndonesianDate(rawResepsiDate) || rawResepsiDate
@@ -114,6 +115,7 @@ export const TemplateLimaProvider: React.FC<{ isPreview?: boolean; children: Rea
         resepsiTime: dash.event.resepsiTime || SAMPLE_DATA_LIMA.event.resepsiTime,
         resepsiPlace: dash.event.resepsiPlace || SAMPLE_DATA_LIMA.event.resepsiPlace,
         resepsiAddress: dash.event.resepsiAddress || SAMPLE_DATA_LIMA.event.resepsiAddress,
+        resepsiMapsUrl: dash.event.resepsiMapsUrl || dash.event.mapsUrl || SAMPLE_DATA_LIMA.event.mapsUrl,
         mapsUrl: dash.event.resepsiMapsUrl || dash.event.akadMapsUrl || dash.event.mapsUrl || SAMPLE_DATA_LIMA.event.mapsUrl,
       },
       stories: userStories,

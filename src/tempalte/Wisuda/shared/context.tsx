@@ -82,7 +82,7 @@ export const WisudaThemedProvider: React.FC<{
 
     effectiveData = {
       ...config,
-      coverImg: gradPhoto,
+      coverImg: config.coverImg,
       name: gradNick,
       fullName: gradFullName,
       bio: gradParents ? `${gradParents}.` : config.bio,

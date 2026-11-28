@@ -71,6 +71,15 @@ const ThemedInvitationInner: React.FC<{
   const musicStepRef = useRef(0);
 
   useEffect(() => {
+    if (isEmbedded) return;
+    document.body.style.overflow = opened ? '' : 'hidden';
+    if (!opened) window.scrollTo(0, 0);
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, [opened, isEmbedded]);
+
+  useEffect(() => {
     return () => {
       if (musicTimerRef.current) window.clearInterval(musicTimerRef.current);
     };
@@ -153,8 +162,8 @@ const ThemedInvitationInner: React.FC<{
     showToast('Undangan dibuka — selamat datang! 🎉');
     if (data.features.music) startMusic();
     window.setTimeout(() => {
-      marqueeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    }, 950);
+      marqueeRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }, 150);
   };
 
   const handleReplay = () => {
@@ -168,12 +177,22 @@ const ThemedInvitationInner: React.FC<{
 
   return (
     <div
-      className={isEmbedded ? 'w-full' : 'min-h-screen py-4 sm:py-8 px-2 sm:px-4 flex justify-center items-start'}
+      className={
+        isEmbedded
+          ? 'w-full'
+          : opened
+          ? 'min-h-screen py-4 sm:py-8 px-2 sm:px-4 flex justify-center items-start transition-all duration-500'
+          : 'min-h-[100dvh] flex justify-center items-stretch'
+      }
       style={!isEmbedded ? { background: data.cssVars['--ibg2'] } : undefined}
     >
       <div
         className={`w-full ${
-          isEmbedded ? 'max-w-full' : 'max-w-[470px] rounded-[34px] shadow-[0_30px_80px_rgba(30,40,25,0.45)] border border-black/10'
+          isEmbedded
+            ? 'max-w-full'
+            : opened
+            ? 'max-w-[470px] sm:rounded-[34px] shadow-[0_30px_80px_rgba(30,40,25,0.45)] border border-black/10'
+            : 'max-w-[470px] min-h-[100dvh]'
         } overflow-hidden relative`}
         style={data.cssVars as React.CSSProperties}
       >
@@ -182,25 +201,30 @@ const ThemedInvitationInner: React.FC<{
             sectionRef={coverRef}
             guestName={guestName}
             opened={opened}
+            isEmbedded={isEmbedded}
             onOpen={handleOpen}
           />
 
-          <div ref={marqueeRef} className="marquee overflow-hidden border-y border-[var(--iline)] bg-[var(--ibg2)] py-2.5 whitespace-nowrap" aria-hidden="true">
-            <span className="track font-serif-themed italic text-[0.95rem] text-[var(--iprimary)]">
-              {marqueeText + marqueeText + marqueeText + marqueeText}
-            </span>
-          </div>
+          {opened && (
+            <div className="animate-in fade-in duration-500">
+              <div ref={marqueeRef} className="marquee overflow-hidden border-y border-[var(--iline)] bg-[var(--ibg2)] py-2.5 whitespace-nowrap" aria-hidden="true">
+                <span className="track font-serif-themed italic text-[0.95rem] text-[var(--iprimary)]">
+                  {marqueeText + marqueeText + marqueeText + marqueeText}
+                </span>
+              </div>
 
-          {data.features.countdown && <CountdownSection onShowToast={showToast} />}
-          <CoupleSection />
-          <EventSection />
-          {data.features.story && <LoveStorySection />}
-          <GallerySection onSelectPhoto={setLightboxSrc} />
-          {data.features.amplop && <GiftSection onShowToast={showToast} />}
-          <GuestBookSection onShowToast={showToast} onReplayCover={handleReplay} />
-          <ClosingSection />
-          {data.features.music && (
-            <MusicPlayer isPlaying={isPlaying} onToggle={toggleMusic} title={`Musik — ${data.label}`} />
+              {data.features.countdown && <CountdownSection onShowToast={showToast} />}
+              <CoupleSection />
+              <EventSection />
+              {data.features.story && <LoveStorySection />}
+              <GallerySection onSelectPhoto={setLightboxSrc} />
+              {data.features.amplop && <GiftSection onShowToast={showToast} />}
+              <GuestBookSection onShowToast={showToast} onReplayCover={handleReplay} />
+              <ClosingSection />
+              {data.features.music && (
+                <MusicPlayer isPlaying={isPlaying} onToggle={toggleMusic} title={`Musik — ${data.label}`} />
+              )}
+            </div>
           )}
         </div>
       </div>
